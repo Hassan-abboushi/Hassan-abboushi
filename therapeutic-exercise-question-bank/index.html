@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Therapeutic Exercise Question Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE: calm, clinical study tool; right and wrong are unmistakable, nothing else competes.
+   IDEA: an exam answer sheet: every question is a bubble that fills green or red as you work.
+   PICTURE: the live question card, with the bubble sheet of the current set beside it.
+   COLOUR and TYPE: white ground, resistance-band blue band and focus, green right, red wrong; Archivo 800 titles, Atkinson Hyperlegible text.
+   LAYOUT: blue score band; card left, answer sheet and sections right; card first, then sheet, below 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121419);--panel:light-dark(#f3f5fa,#1a1d24);--line:light-dark(#dce1eb,#2d323d);
+--ink:light-dark(#141823,#e8ebf1);--mute:light-dark(#566075,#9ba4b6);
+--band:light-dark(#2343c8,#1d37a6);--focus:light-dark(#2343c8,#8ea6ff);--onfill:light-dark(#ffffff,#0f1115);
+--ok:light-dark(#157a45,#52c98b);--okbg:light-dark(#e4f4ea,#142d1e);--bad:light-dark(#c22f35,#ff8086);--badbg:light-dark(#fbe7e8,#361a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{background:var(--band);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px) clamp(20px,3vw,30px)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+h1{font:800 clamp(30px,4.4vw,44px)/1.05 Archivo,system-ui,sans-serif;margin:0 0 10px;text-wrap:balance}
+.sub{margin:0;font-size:15px;opacity:.9;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.stats li{background:rgba(255,255,255,.13);border-radius:12px;padding:8px 16px;min-width:92px}
+.stats b{display:block;font:800 24px/1.15 Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats span{font-size:14px;opacity:.9}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 64px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px}
+.fld{display:grid;gap:4px;font-size:14px;color:var(--mute);flex:1 1 240px}
+select{min-height:44px;font-size:16px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);width:100%}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:0 14px;min-height:42px;cursor:pointer;font-size:15px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
+.btn:hover:not(:disabled){border-color:var(--focus)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--focus);border-color:var(--focus);color:var(--onfill)}
+.btn.warn{background:var(--bad);border-color:var(--bad);color:var(--onfill)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--badbg);margin-bottom:14px}
+.confirm[hidden]{display:none}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg);box-shadow:0 22px 44px -32px rgba(20,32,80,.45)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--mute)}
+.kind{margin:14px 0 6px;font-size:14px;font-weight:700;color:var(--focus)}
+.q{font:600 clamp(20px,2.4vw,24px)/1.3 Archivo,system-ui,sans-serif;margin:0 0 18px;text-wrap:pretty}
+.fade{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:50px;cursor:pointer;line-height:1.4}
+.opt:hover:not([aria-disabled=true]){border-color:var(--focus)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--mute)}
+.opt>span:last-child{padding-top:2px}
+.multi .opt .l{border-radius:7px}
+.opt.picked{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 9%,var(--bg))}
+.opt.picked .l{background:var(--focus);border-color:var(--focus);color:var(--onfill)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .l{background:var(--ok);border-color:var(--ok);color:var(--onfill)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .l{background:var(--bad);border-color:var(--bad);color:var(--onfill)}
+.opt.missed{border:1.5px dashed var(--ok)}
+.opt.missed .l{border-color:var(--ok);color:var(--ok)}
+.opt.dim{opacity:.55}
+.opt[aria-disabled=true]{cursor:default}
+.tag{margin-left:auto;flex:none;font-size:13px;font-weight:700;padding-top:4px;white-space:nowrap}
+.right .tag,.missed .tag{color:var(--ok)}.wrong .tag{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.hint{font-size:14px;color:var(--mute)}
+.fb{margin-top:18px;padding:14px 18px;border-radius:12px}
+.fb p{margin:0 0 6px}.fb p:last-child{margin:0}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.ok .fh{color:var(--ok)}.bad .fh{color:var(--bad)}
+.fh svg{width:20px;height:20px;flex:none}
+.fb ul{margin:2px 0 8px;padding-left:20px}
+.src{font-size:14px;color:var(--mute)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.nav .pri{margin-left:auto}
+.keys{font-size:13px;color:var(--mute);margin:12px 2px 0}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:6px 0 18px}
+.score b{font:800 clamp(44px,7vw,56px)/1 Archivo,sans-serif;color:var(--focus)}
+.h3{font:700 17px/1.3 "Atkinson Hyperlegible",sans-serif;margin:18px 0 8px}
+.wl{margin:0;padding-left:22px;display:grid;gap:4px}
+.lnk{background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;color:var(--focus);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+aside{display:grid;gap:18px}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.box h2{font:700 17px/1.3 "Atkinson Hyperlegible",sans-serif;margin:0 0 2px}
+.box p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.sheet{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;max-height:330px;overflow:auto;padding:2px}
+.bub{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg);font-size:13px;font-weight:700;cursor:pointer;color:var(--mute);font-variant-numeric:tabular-nums;transition:background .2s}
+.bub.ok{background:var(--ok);border-color:var(--ok);color:var(--onfill)}
+.bub.bad{background:var(--bad);border-color:var(--bad);color:var(--onfill)}
+.bub.cur{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--focus)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--mute)}
+.legend .g{background:var(--ok);border-color:var(--ok)}.legend .r{background:var(--bad);border-color:var(--bad)}
+.secs{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sec{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px}
+.sec:hover{background:var(--bg)}
+.sec.on{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--focus)}
+.sec b{display:block;font-size:15px;line-height:1.3}
+.sec small{display:block;font-size:13px;color:var(--mute);margin:2px 0 6px}
+.bar{display:flex;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{background:var(--ok)}.bar u{background:var(--bad)}
+@media(max-width:900px){.sheet{max-height:230px}}
+@media(max-width:600px){.nav .pri{margin-left:0;flex:1 1 100%}.stats li{min-width:0;flex:1 1 70px;padding:8px 12px}.seg{flex:1 1 100%}.seg button{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div><h1>Foundations of Therapeutic Exercise</h1>
+  <p class="sub" id="sub">Question bank built from Dr. Ala’ Aburub’s lecture slides. Answer, see right or wrong at once, and read why.</p></div>
+  <ul class="stats" aria-label="Your progress">
+    <li><b id="sA">0</b><span>answered</span></li><li><b id="sC">0</b><span>correct</span></li><li><b id="sW">0</b><span>wrong</span></li><li><b id="sP">–</b><span>score</span></li>
+  </ul>
+</div></header>
+<main class="wrap">
+  <div>
+    <div class="tools">
+      <label class="fld"><span>Section</span><select id="secsel"></select></label>
+      <div class="seg" role="group" aria-label="Which questions to show"><button data-f="all">All</button><button data-f="un">Unanswered</button><button data-f="wrong">Wrong</button></div>
+      <button class="btn" id="shuf" aria-pressed="false">Shuffle</button>
+      <button class="btn" id="reset">Reset answers</button>
+    </div>
+    <div class="confirm" id="confirm" hidden><span>Clear your answers for <b id="cscope"></b>?</span><button class="btn warn" id="cyes">Clear answers</button><button class="btn" id="cno">Cancel</button></div>
+    <article class="card" id="card"></article>
+    <p class="keys">Keyboard: A–F or 1–6 to choose · Enter to check or go on · ← → to move between questions.</p>
+  </div>
+  <aside id="side">
+    <section class="box"><h2>Answer sheet</h2><p id="sheetinfo"></p><div class="sheet" id="sheet"></div>
+      <div class="legend"><span><i></i>not answered</span><span><i class="g"></i>right</span><span><i class="r"></i>wrong</span></div></section>
+    <section class="box"><h2>Sections</h2><p>Slide numbers match the lecture PDF pages.</p><ol class="secs" id="secs"></ol></section>
+  </aside>
+</main>
+<script>
+{
+const D=[
+{t:"Guide & definition",sl:"3–5",q:[
+["The Guide to Physical Therapist Practice defines intervention as…",["The purposeful and skilled interaction of the PT with the patient/client","Any exercise a physician orders for the patient","The systematic performance of planned physical movements, postures, or activities","Interpreting examination findings to reach a diagnosis"],0,"Intervention = “the purposeful and skilled interaction of the PT with the patient/client.” “The systematic performance of planned physical movements…” is the definition of therapeutic exercise, not intervention.",3],
+["Physical therapy intervention has which three components? (select all that apply)",["Coordination, communication, and documentation","Patient/client-related instruction","Procedural interventions","Diagnosis and prognosis","Re-examination"],[0,1,2],"The three components are coordination/communication/documentation, patient/client-related instruction, and procedural interventions.",3],
+["Which procedural intervention is described as the most important?",["Therapeutic exercise","Manual therapy","Electrotherapeutic modalities","Airway clearance techniques"],0,"Therapeutic exercise is “the most important procedural intervention.”",3],
+["Which of these are procedural interventions? (select all that apply)",["Manual therapy","Airway clearance techniques","Physical agents and mechanical modalities","Functional training in work","Patient/client-related instruction","Documentation"],[0,1,2,3],"Procedural interventions: therapeutic exercise; functional training in self-care and home management; functional training in work; manual therapy; prescription, application and fabrication of devices and equipment; airway clearance techniques; electrotherapeutic modalities; physical agents and mechanical modalities. Instruction and documentation are separate components.",3],
+["Patient/client-related instruction is one of the procedural interventions.",0,false,"It is its own component of intervention, next to coordination/communication/documentation and procedural interventions.",3],
+["“Prescription, application, and fabrication of devices and equipment” belongs to which component?",["Procedural interventions","Patient/client-related instruction","Coordination, communication, and documentation","Prognosis"],0,"It is one of the eight procedural interventions.",3],
+["Functional training in self-care and home management is a procedural intervention.",0,true,"It is listed with functional training in work under procedural interventions.",3],
+["Complete the definition: therapeutic exercise is the ____ performance or execution of planned physical movements, postures, or activities.",["systematic","spontaneous","passive","occasional"],0,"“…the systematic performance or execution of planned physical movements, postures, or activities…”",4],
+["The definition says therapeutic exercise enables the patient/client to… (select all that apply)",["Remediate or prevent impairments","Enhance function","Reduce risk","Optimize overall health","Enhance fitness and well-being","Cure the underlying disease"],[0,1,2,3,4],"Five aims: remediate or prevent impairments, enhance function, reduce risk, optimize overall health, enhance fitness and well-being.",4],
+["How many aims are listed in the definition of therapeutic exercise?",["5","3","4","6"],0,"(1) remediate/prevent impairments, (2) enhance function, (3) reduce risk, (4) optimize overall health, (5) enhance fitness and well-being.",4],
+["Physical therapists select, prescribe, and implement exercise when which findings indicate its use?",["Examination findings, diagnosis, and prognosis","Patient preference alone","A physician referral alone","Imaging results only"],0,"“…when the examination findings, diagnosis, and prognosis indicate the use of therapeutic exercise.”",5],
+["Which are listed as uses of therapeutic exercise on the PT-role slide? (select all that apply)",["Enhance bone density","Enhance breathing","Enhance performance in ADL and IADL","Increase sensory awareness","Reduce complications, pain, restriction, and swelling","Make tissues heal faster than their natural rate"],[0,1,2,3,4],"All are listed except faster healing: PT cannot accelerate healing (slide 20).",5],
+["Improving safety, increasing aerobic capacity/endurance, and enhancing postural control and relaxation are listed aims of therapeutic exercise.",0,true,"All three appear on the Physical Therapy role slide.",5],
+["Therapeutic exercise is used to increase muscle…",["Strength, power, and endurance","Tone and spasticity","Bulk only","Length only"],0,"“Increase muscle strength, power, and endurance.”",5],
+["Increasing tolerance to activity and preventing or remediating impairments, functional limitations, or disabilities are listed aims.",0,true,"Both are on slide 5, with enhancing health, wellness, and fitness and reducing risk while increasing safety during activity.",5]
+]},
+{t:"Clinical considerations",sl:"6–8",q:[
+["In the model on the Clinical Considerations slide, the health condition interacts with which three domains?",["Body functions & structure, activity, participation","Impairment, disability, handicap","Examination, evaluation, diagnosis","Pathology, impairment, function"],0,"Health condition (disorder or disease) ↔ body functions & structure ↔ activity ↔ participation.",6],
+["In that model, what are the two contextual factors?",["Environmental factors and personal factors","Social and economic factors","Medical and surgical factors","Physical and psychological factors"],0,"Contextual factors = environmental factors + personal factors.",6],
+["In that model, the “health condition” means…",["A disorder or disease","A functional limitation","The patient’s goals","The environment"],0,"Health condition (disorder or disease).",6],
+["Clinical consideration A includes… (select all that apply)",["Pathology/pathophysiology (disease, disorder, or condition)","History, including risk factors, of medical/surgical conditions","Signs and symptoms of a body system (e.g., pain, shortness of breath, stress)","Difficulty with dressing and bathing"],[0,1,2],"Difficulty dressing/bathing is a functional limitation (C).",7],
+["“Decreased walk distance” is an impairment in…",["Aerobic capacity/endurance","Circulation","Gait, locomotion, and balance","Motor function"],0,"Slide example for aerobic capacity/endurance.",7],
+["“Abnormal elevation in heart rate with activity” is an impairment in…",["Circulation","Aerobic capacity/endurance","Posture","Motor function"],0,"Slide example for circulation.",7],
+["On the slide, “inability to perform ankle dorsiflexion” is an impairment in…",["Gait, locomotion, and balance","ROM","Motor function","Circulation"],0,"Slide example for gait, locomotion, and balance.",7],
+["“Uncoordinated limb movements” is an impairment in…",["Motor function","Posture","Gait, locomotion, and balance","Aerobic capacity/endurance"],0,"",7],
+["“Forward head, kyphosis” is an impairment in…",["Posture","ROM","Motor function","Circulation"],0,"",7],
+["“Increased laxity in the patellofemoral joint” is an impairment in…",["ROM","Posture","Circulation","Motor function"],0,"",7],
+["Which are categories of functional limitations (C)? (select all that apply)",["Self-care","Home management","Work (job/school/play)","Community/leisure","Circulation"],[0,1,2,3],"Circulation is an impairment category (B).",7],
+["“Difficulty with dressing, bathing” is a functional limitation in…",["Self-care","Home management","Work","Community/leisure"],0,"",7],
+["“Difficulty with shoveling, making bed” is a functional limitation in…",["Home management","Self-care","Work","Community/leisure"],0,"",7],
+["“Inability to negotiate steps and curbs” is a functional limitation in…",["Community/leisure","Home management","Self-care","Work"],0,"",7],
+["Disability is defined as…",["The inability or restricted ability to perform actions, tasks, or activities of required roles within the individual’s sociocultural context","Loss of a body structure or function","A disease, disorder, or condition","Restriction of joint motion"],0,"Definition D on slide 8.",8],
+["“Inability to return to work as a police officer” is a disability in which category?",["Work","Community/leisure","Self-care","Home management"],0,"",8],
+["“Inability to attend religious services” is a disability in which category?",["Community/leisure","Work","Self-care","Health and wellness"],0,"",8],
+["Which are slide examples of disability in the work category? (select all that apply)",["Inability to assume parenting role","Inability to care for elderly relatives","Inability to return to work as a police officer","Difficulty with jogging or playing golf"],[0,1,2],"Jogging/golf is a community/leisure disability.",8],
+["“Difficulty with jogging or playing golf” is classified as a functional limitation.",0,false,"It is a disability (community/leisure). The functional-limitation community example is inability to negotiate steps and curbs.",8],
+["“Need to decrease body fat composition” is risk reduction/prevention of…",["Risk factors","Recurrence of condition","Secondary impairments","Fitness"],0,"",8],
+["“Need to increase mobility” is the slide’s example for reducing…",["Recurrence of condition","Risk factors","Secondary impairments","Disability"],0,"",8],
+["“Need to improve strength and balance for fall-risk reduction” is an example of…",["Risk reduction/prevention of secondary impairments","Disability in community/leisure","Functional limitation in self-care","Impairment in posture"],0,"",8],
+["“Need to improve golf-swing timing” and “need to maximize gymnastic performance” are…",["Fitness/physical-performance needs","Community/leisure disabilities","Risk factors","Work functional limitations"],0,"Category F: health, wellness, and fitness needs.",8],
+["“Need to maximize pelvic-floor muscle function” is listed under fitness/physical-performance needs.",0,true,"",8],
+["“Need to increase muscle strength to help maintain bone density” is an example of…",["Health and wellness needs","Risk-factor reduction","Secondary impairment","Functional limitation"],0,"Health and wellness also includes “need to improve balance for recreation.”",8],
+["How many clinical-consideration categories (A–F) are listed?",["6","4","5","7"],0,"A pathology/history/signs, B impairments, C functional limitations, D disability, E risk reduction/prevention, F health, wellness and fitness needs.",8]
+]},
+{t:"What therapeutic exercise includes",sl:"9–10",q:[
+["Which are listed under aerobic capacity/endurance conditioning? (select all that apply)",["Aquatic programs","Gait and locomotion training","Increased workload over time","Vestibular training","Stretching"],[0,1,2],"",9],
+["Vestibular training is listed under…",["Balance, coordination, and agility training","Relaxation","Flexibility exercises","Neuromotor development training"],0,"",9],
+["Which are listed under balance, coordination, and agility training? (select all that apply)",["Motor function (motor control and motor learning) training or retraining","Neuromuscular education or reeducation","Sensory training or retraining","Posture awareness training","Muscle lengthening"],[0,1,2,3],"Muscle lengthening is a flexibility exercise. Vestibular training is also in this group.",9],
+["Which are listed under body mechanics and postural stabilization? (select all that apply)",["Body mechanics training","Postural control training","Postural stabilization activities","Posture awareness training","Wheelchair training"],[0,1,2,3],"Wheelchair training is under gait and locomotion training.",9],
+["Posture awareness training appears under both balance/coordination/agility training and body mechanics/postural stabilization.",0,true,"",9],
+["Flexibility exercises include… (select all that apply)",["Muscle lengthening","Range of motion","Stretching","Plyometrics"],[0,1,2],"",9],
+["“Increased workload over time” belongs to…",["Aerobic capacity/endurance conditioning","Strength training","Flexibility exercises","Relaxation"],0,"",9],
+["Wheelchair training is listed under…",["Gait and locomotion training","Relaxation","Body mechanics","Strength, power, and endurance training"],0,"",10],
+["Neuromotor development training includes… (select all that apply)",["Motor training","Movement pattern training","Neuromuscular education or reeducation","Breathing strategies"],[0,1,2],"Breathing strategies belong to relaxation.",10],
+["Breathing strategies, movement strategies, and relaxation techniques belong to…",["Relaxation","Aerobic conditioning","Neuromotor development training","Flexibility exercises"],0,"",10],
+["Which exercise types are listed under strength, power, and endurance training? (select all that apply)",["Concentric","Eccentric","Isokinetic","Isometric","Plyometric","Passive range of motion"],[0,1,2,3,4],"Dynamic/isotonic is also listed. PROM is not a strengthening exercise.",10],
+["Strength, power, and endurance training includes active assistive, active, and ____ exercises.",["Resistive","Passive","Relaxation","Vestibular"],0,"",10],
+["Aquatic programs appear in which two categories?",["Aerobic conditioning and strength/power/endurance training","Relaxation and flexibility","Balance training and gait training","Neuromotor development and relaxation"],0,"",10],
+["“Task-specific performance training” is listed under…",["Strength, power, and endurance training","Relaxation","Gait and locomotion training","Flexibility exercises"],0,"",10],
+["“Standardized, programmatic, complementary exercise approaches” are listed under…",["Strength, power, and endurance training","Balance, coordination, and agility","Relaxation","Body mechanics"],0,"",10]
+]},
+{t:"Goals & expected outcomes",sl:"11–13",q:[
+["“Nutrient delivery to tissue is increased” is an expected outcome under impact on…",["Pathology/pathophysiology","Impairment","Functional limitations","Disabilities"],0,"",11],
+["“Energy expenditure per unit of work is decreased” is an outcome under impact on…",["Impairment","Pathology/pathophysiology","Patient/client satisfaction","Societal resources"],0,"",11],
+["Which are outcomes under impact on pathology/pathophysiology? (select all that apply)",["Pain is decreased","Tissue perfusion and oxygenation are enhanced","Joint swelling, inflammation, or restriction is reduced","Physiological response to increased oxygen demand is improved","Range of motion is improved"],[0,1,2,3],"ROM improvement is an impairment outcome.",11],
+["Which are outcomes under impact on impairment? (select all that apply)",["Airway clearance is improved","Postural control is improved","Weight-bearing status is improved","Work of breathing is decreased","Pain is decreased"],[0,1,2,3],"Decreased pain is listed under pathology/pathophysiology.",11],
+["An expected outcome is that energy expenditure per unit of work is increased.",0,false,"It is expected to decrease.",11],
+["“Soft tissue swelling, inflammation, or restriction is reduced” is under impact on…",["Pathology/pathophysiology","Disabilities","Societal resources","Patient/client satisfaction"],0,"",11],
+["“Symptoms associated with increased oxygen demand are decreased” is under impact on…",["Pathology/pathophysiology","Impairment","Patient/client satisfaction","Disabilities"],0,"",11],
+["“Ventilation and respiratory/gas exchange are improved” is under impact on…",["Impairment","Pathology/pathophysiology","Functional limitations","Health, wellness, and fitness"],0,"",11],
+["Increased balance and muscle performance (strength, power, endurance) and increased sensory awareness are impairment outcomes.",0,true,"",11],
+["“Level of supervision required for task performance is decreased” is under impact on…",["Functional limitations","Disabilities","Impairment","Risk reduction/prevention"],0,"",12],
+["“Tolerance of positions and activities is increased” is under impact on…",["Functional limitations","Impairment","Health, wellness, and fitness","Disabilities"],0,"",12],
+["“Performance of and independence in ADL with or without devices and equipment are increased” is under…",["Functional limitations","Impairment","Disabilities","Pathology/pathophysiology"],0,"",12],
+["“Ability to assume or resume required self-care, home management, work, community, and leisure roles is improved” is under impact on…",["Disabilities","Functional limitations","Impairment","Patient/client satisfaction"],0,"",12],
+["Which are risk reduction/prevention outcomes? (select all that apply)",["Preoperative and postoperative complications are reduced","Risk factors are reduced","Risk of recurrence of condition is reduced","Risk of secondary impairment is reduced","Intensity of care is decreased"],[0,1,2,3],"Decreased intensity of care is a patient/client satisfaction item.",12],
+["“Physical capacity and function is increased” is under impact on…",["Health, wellness, and fitness","Impairment","Disabilities","Societal resources"],0,"With “fitness and health status is improved.”",12],
+["Which are listed under patient/client satisfaction? (select all that apply)",["Access, availability, and services provided are acceptable","Coordination of care is acceptable","Cost of health care services is decreased","Sense of well-being is improved","Stressors are decreased","Utilization of PT services is optimized"],[0,1,2,3,4],"Optimized use of PT services is under impact on societal resources.",13],
+["“Intensity of care is decreased” is listed under…",["Patient/client satisfaction","Impact on societal resources","Risk reduction/prevention","Impact on impairment"],0,"",13],
+["“Utilization of physical therapy services is optimized” is listed under…",["Impact on societal resources","Patient/client satisfaction","Impact on disabilities","Risk reduction/prevention"],0,"The other societal-resources item: use of PT services results in efficient use of health care dollars (the slide prints “inefficient”, a typo).",13]
+]},
+{t:"Injury & phases of healing",sl:"16–20",q:[
+["Tissue injured by a single injurious force is called…",["Macrotrauma","Microtrauma","Overuse injury","Remodeling"],0,"",17],
+["Tissue injured by a series of small forces is called…",["Microtrauma","Macrotrauma","Contusion","Strain"],0,"",17],
+["In which injury type do pain and tissue destruction occur at the same time?",["Macrotrauma","Microtrauma","Both","Neither"],0,"With macrotrauma, pain and tissue destruction occur simultaneously.",17],
+["In microtrauma, the tissue incurs several small injuries before the patient experiences pain.",0,true,"",17],
+["How many phases of healing are there?",["3","2","4","5"],0,"Phase I inflammatory, Phase II repair/proliferation, Phase III formation and remodeling.",18],
+["Phase I of healing is the…",["Inflammatory response phase","Proliferation phase","Remodeling phase","Maturation phase"],0,"",18],
+["Inflammation in Phase I usually lasts…",["24–48 hours, but can last up to 7–10 days","2–6 weeks","3 weeks to 12 months","6–8 weeks"],0,"",18],
+["The acute inflammatory reaction begins with…",["Vasoconstriction of small vessels","Vasodilatation","Increased permeability","Type III collagen production"],0,"",18],
+["Which sequence of Phase I events is correct?",["Vasoconstriction → vasodilatation → increased permeability → edema","Vasodilatation → vasoconstriction → edema → increased permeability","Edema → vasoconstriction → vasodilatation → permeability","Increased permeability → vasoconstriction → vasodilatation → edema"],0,"Vasoconstriction first; as the acute phase resolves, vasodilatation; then increased permeability, which leads to edema.",18],
+["In Phase I, increased vessel permeability leads to…",["Edema","Collagen remodeling","Vasoconstriction","Scar maturation"],0,"",18],
+["White blood cells increase in Phase I in order to…",["Combat foreign bodies","Lay down type III collagen","Convert collagen to type I","Restore tensile strength"],0,"",18],
+["In Phase I the body tries to…",["Stabilize the injured site","Remodel collagen","Restore full tensile strength","Fill tissue voids with new vessels"],0,"",18],
+["Phase II is also called…",["The repair sequence, or proliferation phase","The inflammatory response phase","The remodeling phase","The acute phase"],0,"",18],
+["Phase II begins…",["Anytime from 48 hours to 6 weeks after injury","At the moment of injury","3 weeks to 12 months after injury","After 12 months"],0,"",18],
+["Which are Phase II mechanisms? (select all that apply)",["Tissue regeneration with vascularization and cell growth to fill tissue voids","Fibroblastic activity: proliferation of reparative cells for wound closure and small-vessel regeneration","Production of type III collagen","Conversion of type III to type I collagen"],[0,1,2],"Conversion to type I collagen happens in Phase III.",18],
+["Type III collagen is…",["Weak and thin: a foundation later replaced by type I","Strong and thick: the final scar","Elastic: found in the ears","Mineralized: anchors tendon to bone"],0,"",18],
+["Phase III is the stage of…",["Connective tissue formation and remodeling","Inflammatory response","Proliferation","Vasoconstriction"],0,"",19],
+["Phase III begins…",["3 weeks to 12 months after injury","48 hours to 6 weeks after injury","24–48 hours after injury","Only after 1 year"],0,"",19],
+["Which happen in Phase III? (select all that apply)",["Balance between proteolytic degradation of excess collagen and collagen deposition","Organization and modification of collagen in preparation for maturation","Type III collagen converted to type I, increasing tensile strength","Vasoconstriction of small vessels"],[0,1,2],"Vasoconstriction starts Phase I.",19],
+["Which collagen type gives healed tissue its strength and tensile strength?",["Type I","Type II","Type III","Type IV"],0,"Type III is converted to type I, which strengthens tissue and adds cross-linkage.",19],
+["Remodeling is the process by which…",["The architecture of tissue changes in response to stress","White blood cells remove foreign bodies","Vessels constrict after injury","Synovial fluid is produced"],0,"",19],
+["Physical therapy can accelerate the tissue-healing process.",0,false,"PT cannot accelerate it, but can support it and avoid delaying or disrupting it.",20],
+["The most efficient and strongest determinant of tissue healing rate is…",["Blood supply","Age","Type of exercise","Collagen type"],0,"",20],
+["All tissues heal at the same rate.",0,false,"Tissues have different rates of healing.",20],
+["Tissue repair is an adaptive intrinsic and extrinsic process, and tissues must receive nutrients to heal.",0,true,"",20]
+]},
+{t:"Joint capsule & ligaments",sl:"21–24",q:[
+["Which soft tissues are named as affected by therapeutic exercise? (select all that apply)",["Joint capsule","Ligament","Tendon","Muscle","Bone marrow"],[0,1,2,3],"",21],
+["The joint capsule exists in…",["All synovial joints","Only weight-bearing joints","Only fibrous joints","Only the spine"],0,"",22],
+["Capsular dysfunction from a tensile force leads first to ____ and secondly to joint instability.",["Connective tissue failure","Muscle atrophy","Cartilage softening","Edema"],0,"",22],
+["The joint capsule can also restrict normal arthrokinematic motion through…",["Decreased extensibility from previous injury or tissue disease","Increased synovial fluid","Excess elastin","Ligament laxity"],0,"",22],
+["The external layer of the joint capsule is the…",["Stratum fibrosum (fibrous capsule)","Stratum synovium","Sharpey’s fibers","Subchondral bone"],0,"",23],
+["The stratum fibrosum’s main function is…",["Contributing to joint stability","Producing synovial fluid","Nourishing cartilage","Shock absorption"],0,"",23],
+["Which describe the stratum fibrosum? (select all that apply)",["Dense irregular connective tissue","Large percentage of type I collagen fiber bundles","Fibers oriented in several directions against multidirectional tensile loads","Poorly vascularized","Highly vascularized but poorly innervated"],[0,1,2,3],"The last option describes the stratum synovium.",23],
+["Which capsular layer is highly innervated with pain receptors and mechanoreceptors?",["Stratum fibrosum","Stratum synovium","Both equally","Neither"],0,"",23],
+["Which capsular layer is highly vascularized yet poorly innervated?",["Stratum synovium","Stratum fibrosum","Both","Neither"],0,"",23],
+["The stratum synovium is crucial to joint health because it…",["Delivers lubrication and nutrition to joint surfaces and accessory bodies such as menisci","Resists multidirectional tensile loads","Anchors tendons to bone","Generates muscle force"],0,"",23],
+["Synovial fluid is manufactured by the…",["Stratum synovium","Stratum fibrosum","Hyaline cartilage","Ligaments"],0,"",23],
+["Hyaluronic acid in synovial fluid… (select all that apply)",["Acts as a lubricator filling the joint space","Lubricates the synovium","Is responsible for synovial fluid viscosity","Gives the joint its stability like the fibrous capsule"],[0,1,2],"",23],
+["Ligaments function as…",["Passive connectors and stabilizers between two bones","Active movers of joints","Muscle-to-bone attachments","Shock absorbers between vertebrae"],0,"",24],
+["Ligaments also house neurosensory organs.",0,true,"",24],
+["Ligaments interwoven in the stratum fibrosum are called…",["Capsular ligaments","Intracapsular ligaments","Sharpey’s fibers","Extra-synovial ligaments"],0,"",24],
+["Capsular ligaments have a rich blood supply.",0,false,"In capsular ligaments the amount of blood supply is limited.",24],
+["Extracapsular or intracapsular (but extra-synovial) ligaments have a better blood supply because…",["They receive blood from small vessels","They have no collagen","They are aneural","They are bathed in synovial fluid"],0,"",24],
+["Initial healing time after capsule/ligament injury that compromises joint stability is…",["6–8 weeks","2–6 days","12–14 months","24–48 hours"],0,"",24],
+["Full healing of ligamentous tissue may extend to…",["12–14 weeks","6–8 weeks","1 week","2 years"],0,"",24],
+["Which are goals of rehabilitation after ligament/capsule injury? (select all that apply)",["Control inflammation in the acute stage","Provide a healthy environment with pain-free motion","Use muscles crossing the injured joint to help stabilize it","Provide controlled stresses to align newly laid collagen fibers","Immobilize completely until 12 weeks"],[0,1,2,3],"",24],
+["Controlled stresses are applied to a healing ligament in order to…",["Align newly laid collagen fibers in an organized, efficient direction","Increase inflammation","Convert type I to type III collagen","Stretch the capsule into laxity"],0,"",24]
+]},
+{t:"Tendons & cartilage",sl:"25–27",q:[
+["The tendon attaches to bone via mineralized fibrocartilage known as…",["Sharpey’s fibers","Titin","Stratum fibrosum","Menisci"],0,"",25],
+["The musculotendinous junction is a critical zone because…",["Tendon collagen fibers merge with the contractile units of the muscle","It is aneural","It contains hyaline cartilage","It has no blood supply"],0,"",25],
+["Which part of the tendon has the greatest vascular contribution?",["Musculotendinous zone","Mid-substance","Bony insertion","All parts equally"],0,"The remaining portions of the tendon have relatively poor blood supply for healing.",25],
+["Tendon injuries can come from either macrotrauma or microtrauma.",0,true,"",25],
+["Most macrotrauma tendon injuries require…",["Surgical intervention","Only rest","Eccentric loading","CPM"],0,"",25],
+["Tendon macrotrauma occurs at…",["The bony insertion or below the musculotendinous junction","The muscle belly only","The synovium","The epiglottis"],0,"",25],
+["Tendon microtrauma is often due to…",["Repetitive overload, commonly eccentric","A single large force","Infection","Immobilization"],0,"",25],
+["The slide’s example of tendon microtrauma is…",["Tennis elbow","ACL rupture","Grade 3 hamstring strain","Ankle fracture"],0,"",25],
+["With tendon injury, tissue damage is present long before the patient identifies the start of pain.",0,true,"",25],
+["A therapeutic exercise program for a tendon injury should begin…",["Within the first 24 hours of pain onset","After 6 weeks","Only after surgery","After pain fully resolves"],0,"",25],
+["For tendon injury, active ROM exercises should be started…",["Only in the pain-free range","Through full range regardless of pain","With heavy eccentric load","Only passively"],0,"",25],
+["Early exercise for an injured tendon should… (select all that apply)",["Avoid eccentric loading","Be limited to no more than two exercises to the injured tissue","Emphasize eccentric loading","Include at least five exercises for the tissue"],[0,1],"",25],
+["Which are the three types of cartilage? (select all that apply)",["Hyaline","Fibrocartilage","Elastic","Sharpey’s","Synovial"],[0,1,2],"",26],
+["Hyaline cartilage is found…",["At the ends of bones in synovial joints","In the intervertebral disk","In the ears and epiglottis","In menisci and labrums"],0,"It provides a smooth, low-friction surface.",26],
+["With synovial fluid, hyaline cartilage gives a surface that is…",["5–20 times more slippery than ice","2 times more slippery than ice","Less slippery than ice","50–100 times more slippery than ice"],0,"",26],
+["Hyaline (articular) cartilage receives nourishment only from…",["Synovial fluid","Its own blood vessels","Lymphatics","The stratum fibrosum"],0,"",26],
+["The “milking action” that nourishes articular cartilage happens through…",["Intermittent compression of the joint surface","Constant static loading","Complete immobilization","Continuous traction"],0,"",26],
+["Why are pain and swelling absent early in articular cartilage injury?",["Cartilage is aneural and avascular, so signs appear only once the lesion reaches subchondral bone","It heals too quickly","Synovial fluid numbs the area","Fibrocartilage absorbs all the load"],0,"",26],
+["Fibrocartilage is found in… (select all that apply)",["Intervertebral disk","Menisci","Labrums","Ears","Epiglottis"],[0,1,2],"Fibrocartilage sits between bones that need little motion. Ears and epiglottis are elastic cartilage.",26],
+["Fibrocartilage mainly functions as a…",["Shock absorber designed to sustain large and repeated stress loads","Low-friction gliding surface","Producer of synovial fluid","Elastic recoil structure"],0,"",26],
+["Fibrocartilage is avascular, alymphatic, and aneural.",0,true,"",26],
+["Fibrocartilage is found only in weight-bearing joints.",0,false,"It is found in both weight-bearing and non–weight-bearing joints.",26],
+["Elastic cartilage is found in…",["The ears and epiglottis","The menisci","The ends of long bones","The intervertebral disk"],0,"",27],
+["Elastic cartilage’s much higher elastin ratio allows it to…",["Deform greatly without permanent change in resting shape","Absorb compressive shock in the spine","Provide a low-friction joint surface","Anchor tendons to bone"],0,"",27],
+["The rehab goal for injured articular cartilage is to… (select all that apply)",["Provide the area with a large amount of synovial flushing","Use the milking action to receive nutrients from the subchondral bone","Avoid further compromising the area","Immobilize it to prevent any compression"],[0,1,2],"",27]
+]},
+{t:"Skeletal muscle & summary",sl:"28–32",q:[
+["Skeletal muscle is described as…",["The basis for human movement","A passive stabilizer between bones","Avascular","The main producer of synovial fluid"],0,"",28],
+["Muscle strains are graded according to…",["The amount of fiber destruction","The amount of swelling","The patient’s age","Pain intensity alone"],0,"",28],
+["Adverse stretching of fibers with minimal tear, no palpable defect, and minor loss of function is a…",["Grade 1 strain","Grade 2 strain","Grade 3 strain","Contusion"],0,"",28],
+["Up to half of the muscle fibers torn, with painful dysfunction limiting full ROM and activity, is a…",["Grade 2 strain","Grade 1 strain","Grade 3 strain","Sprain"],0,"",28],
+["Rupture of all muscle fibers, with major disability and often a palpable defect, is a…",["Grade 3 strain","Grade 2 strain","Grade 1 strain","Tendinopathy"],0,"",28],
+["Within the sarcomere, which tissue contributes to muscle’s viscoelastic properties?",["Connective tissue","Hyaline cartilage","Synovium","Sharpey’s fibers"],0,"",29],
+["The parallel elastic properties of muscle come from…",["The muscle cell membrane and the protein titin","The tendon","Sharpey’s fibers","Type III collagen"],0,"",29],
+["Which structure works in series to provide elastic characteristics?",["Tendon","Titin","Muscle cell membrane","Joint capsule"],0,"",29],
+["After a muscle is lengthened, its parallel elastic units help return it to resting length.",0,true,"",29],
+["When a muscle contracts…",["The parallel elements are on slack while the tendon becomes tense","Both parallel and series elements are slack","The parallel elements become tense while the tendon slackens","Titin shortens and the tendon slackens"],0,"",29],
+["When a muscle is elongated fully over the joint it crosses…",["Both series and parallel components are under tension","Only the parallel component is under tension","Only the tendon is under tension","Neither component is under tension"],0,"",29],
+["Abnormal passive tension from decreased elastic properties of muscle can cause…",["A functional decrease in ROM","Joint hypermobility","Increased strength","Faster healing"],0,"",30],
+["A woman who only wears high-heeled shoes will show…",["Decreased ankle dorsiflexion from a tight gastrocnemius/Achilles complex","Decreased plantarflexion from a tight tibialis anterior","Increased dorsiflexion","Knee hyperextension from weak quadriceps"],0,"",30],
+["In most patients, only one soft tissue is affected.",0,false,"Rarely is only one soft tissue affected.",32],
+["A patient with articular cartilage damage is also likely to present with… (select all that apply)",["Decreased capsular mobility","Hamstring injury","Nerve irritation","Elastic cartilage damage"],[0,1,2],"",32],
+["The PT’s responsibility in following the rehab plan is to… (select all that apply)",["Address each soft tissue","Not let an intervention on one tissue worsen the others","Treat only the most painful tissue","Skip healing stages to progress faster"],[0,1],"",32],
+["Following the stages of healing helps make an intervention successful.",0,true,"",32],
+["Which signs should be carefully recognized? (select all that apply)",["Decreased ROM","Decreased strength","Pain","Increased flexibility"],[0,1,2],"",32]
+]},
+{t:"ROM types & PROM",sl:"34–39",q:[
+["Range of motion is a basic technique used for… (select all that apply)",["Examination of movement","Initiating movement into a therapeutic program","Increasing strength in strong muscles","Measuring blood pressure"],[0,1],"",34],
+["Movement within the unrestricted ROM produced entirely by an external force is…",["PROM","AROM","AAROM","Resisted exercise"],0,"",35],
+["During PROM, voluntary muscle contraction is…",["Little to none","Maximal","Moderate","Eccentric only"],0,"",35],
+["Sources of external force for PROM include… (select all that apply)",["Gravity","A machine","Another individual","Another part of the patient’s own body","Contraction of the muscles crossing the joint"],[0,1,2,3],"Active contraction of the muscles crossing the joint defines AROM.",35],
+["Movement produced by active contraction of the muscles crossing the joint is…",["AROM","PROM","CPM","Passive stretching"],0,"",35],
+["AAROM is a type of AROM in which assistance is given…",["Manually or mechanically, because the prime movers need help completing the motion","Only by gravity","By the antagonist muscles","Only by CPM machines after surgery"],0,"",35],
+["In a region of acute, inflamed tissue, which motion is beneficial?",["Passive motion","Active resisted motion","Plyometrics","Eccentric loading"],0,"",36],
+["Per the ROM lecture, inflammation after injury or surgery usually lasts…",["2–6 days","24 hours","6–8 weeks","3–12 months"],0,"Note: the healing lecture says Phase I inflammation usually lasts 24–48 h but can last up to 7–10 days.",36],
+["A comatose, paralyzed, or complete-bed-rest patient should receive…",["PROM","AROM","Resisted exercise","Functional ROM"],0,"When a patient is not able to, or not supposed to, move a segment actively, an external source provides the movement.",36],
+["Which are goals of PROM? (select all that apply)",["Maintain joint and connective tissue mobility","Minimize the effects of contracture formation","Maintain mechanical elasticity of muscle","Enhance synovial movement for cartilage nutrition and diffusion","Increase strength and endurance"],[0,1,2,3],"",37],
+["Which are also goals of PROM? (select all that apply)",["Assist circulation and vascular dynamics","Decrease or inhibit pain","Assist the healing process after injury or surgery","Help maintain the patient’s awareness of movement","Prevent muscle atrophy"],[0,1,2,3],"PROM does not prevent atrophy (slide 39).",37],
+["When examining inert structures, PROM is used to determine… (select all that apply)",["Limitations of motion","Joint stability","Muscle and other soft tissue elasticity","Muscle strength"],[0,1,2],"",38],
+["When teaching an active exercise program, PROM is used to…",["Demonstrate the desired motion","Strengthen the muscle","Measure heart rate","Replace AROM"],0,"",38],
+["When preparing a patient for stretching, PROM is used…",["Before the passive stretching techniques","After the stretch only","Instead of stretching","Only with a CPM machine"],0,"",38],
+["PROM prevents muscle atrophy.",0,false,"Passive motion does not prevent atrophy, increase strength or endurance, or assist circulation as much as active contraction.",39],
+["Passive motion does NOT… (select all that apply)",["Prevent muscle atrophy","Increase strength or endurance","Assist circulation as much as active, voluntary contraction","Maintain joint mobility"],[0,1,2],"",39]
+]},
+{t:"AROM, A-AROM & precautions",sl:"40–45",q:[
+["AROM is used whenever a patient…",["Can actively contract the muscles and move a segment with or without assistance","Is comatose","Has acute inflamed tissue and cannot move","Is under anesthesia"],0,"",41],
+["A patient with weak muscles who cannot move a joint through the desired range (usually against gravity) should do…",["A-AROM","PROM only","Resisted exercise","No exercise"],0,"",41],
+["AROM can be used for aerobic conditioning programs.",0,true,"",41],
+["When a segment is immobilized, AROM is used…",["On the regions above and below the immobilized segment","Only on the immobilized segment","Only on the opposite limb","Not at all"],0,"",41],
+["AROM above and below an immobilized segment also prepares the patient for new activities such as…",["Walking with crutches","Sprinting","Swimming","Heavy lifting"],0,"",41],
+["A patient’s forearm is in a cast. What does the lecture suggest for the shoulder and fingers?",["AROM, to keep them as normal as possible and prepare for function","PROM only","No exercise until the cast comes off","CPM to the casted wrist"],0,"",41],
+["Which are goals of AROM? (select all that apply)",["Maintain physiological elasticity and contractility of the muscles","Provide sensory feedback from contracting muscles","Provide a stimulus for bone and joint tissue integrity","Increase circulation and prevent thrombus formation","Develop coordination and motor skills for functional activities","Build strength in strong muscles"],[0,1,2,3,4],"",42],
+["For strong muscles, active ROM maintains or increases strength.",0,false,"It does not maintain or increase strength in strong muscles.",43],
+["AROM develops skill or coordination only in the movement patterns used.",0,true,"",43],
+["ROM should NOT be done when… (select all that apply)",["Motion is disruptive to the healing process","The patient’s response or condition is life-threatening","Controlled, pain-free motion is used early in healing","The patient is on bed rest"],[0,1],"",45],
+["Signs of too much or the wrong motion include…",["Increased pain and inflammation","Decreased pain","Improved ROM","Reduced swelling"],0,"",45],
+["Carefully controlled motion within pain-free limits during early phases of healing benefits healing and early recovery.",0,true,"",45],
+["In a life-threatening condition, what may be carefully started to minimize venous stasis and thrombus formation?",["PROM to major joints and AROM to ankles and feet","Resisted exercise to all limbs","Full ambulation","Plyometric training"],0,"",45],
+["After myocardial infarction, CABG, or PTCA, what is usually tolerated under careful monitoring?",["AROM of the upper extremities and limited walking","Heavy resistance training","Vigorous running","No movement at all"],0,"",45]
+]},
+{t:"CPM & functional ROM",sl:"46–55",q:[
+["Continuous passive motion (CPM) is…",["Passive motion by a mechanical device that moves a joint slowly and continuously through a controlled ROM","Active cycling by the patient","Manual stretching by a therapist","Isokinetic strengthening"],0,"",47],
+["Which are benefits of CPM? (select all that apply)",["Prevents adhesions and contractures, and so joint stiffness","Stimulates healing of tendons and ligaments","Enhances healing of incisions over the moving joint","Decreases postoperative pain","Prevents atrophy through strong muscle contraction"],[0,1,2,3],"",48],
+["CPM increases synovial fluid lubrication of the joint and therefore…",["Increases the rate of intra-articular cartilage healing and regeneration","Reduces cartilage nutrition","Causes joint effusion","Increases strength"],0,"",48],
+["CPM gives a quicker return of ROM and prevents the degrading effects of immobilization.",0,true,"",48],
+["All studies show CPM is clearly better than PROM or other early motion.",0,false,"Some studies show no significant difference between CPM and PROM or other early motion.",50],
+["What do many studies support about CPM after surgery?",["Short-term benefits: patients gain ROM more quickly","Long-term strength gains","Less analgesic need in every case","No benefit at all"],0,"",50],
+["Which detrimental effects of CPM have been identified? (select all that apply)",["Need for greater analgesic intervention","Increased postoperative blood drainage","Muscle hypertrophy","Loss of ROM"],[0,1],"",50],
+["The CPM device may be applied…",["Immediately after surgery while the patient is still under anesthesia","Only after the stitches are removed","After 6 weeks","Only once the patient can walk"],0,"",51],
+["The initial CPM arc of motion is often…",["20–30°","5–10°","60–90°","Full range"],0,"",51],
+["The CPM arc is usually progressed by…",["10–15° per day as tolerated","1–2° per week","30–40° per day","It is never progressed"],0,"",51],
+["A well-tolerated CPM rate is usually…",["1 cycle per 45 seconds or per 2 minutes","10 cycles per minute","1 cycle per hour","1 cycle per 5 seconds"],0,"",51],
+["Time on the CPM machine varies by protocol from…",["Continuous for 24 hours to continuous for 1 hour three times a day","10 minutes once a week","Only during sleep","Only during PT sessions"],0,"",51],
+["Physical therapy treatments are usually started…",["During periods when the patient is not on CPM","While the patient is on CPM","Only after CPM is stopped for good","Only under anesthesia"],0,"",52],
+["The minimum duration of CPM is usually…",["Less than 1 week, or until a satisfactory ROM is reached","At least 6 weeks","3 months","1 day only"],0,"",52],
+["CPM machines are designed to be… (select all that apply)",["Adjustable","Easily controlled","Versatile","Portable","Permanently fixed to the bed"],[0,1,2,3],"",52],
+["Which are benefits of ROM through functional patterns? (select all that apply)",["Helps start teaching ADL","Helps the patient see the purpose and value of ROM exercises","Develops motor patterns for daily activities as strength and endurance improve","Removes the need for any strengthening"],[0,1,2],"",54]
+]},
+{t:"Physical function",sl:"56–58",q:[
+["Independent function at home, at work, in the community, or in leisure depends on… (select all that apply)",["Physical function","Psychological function","Social function","Income level"],[0,1,2],"",57],
+["Which are the six interrelated aspects of physical function in Figure 1.1? (select all that apply)",["Muscle performance","Cardiopulmonary endurance","Mobility/flexibility","Neuromuscular control/coordination","Stability","Balance/postural equilibrium","Body mass index"],[0,1,2,3,4,5],"",58],
+["“The capacity of muscle to produce tension and do physical work” defines…",["Muscle performance","Stability","Coordination","Mobility"],0,"",58],
+["Muscle performance consists of… (select all that apply)",["Strength","Power","Muscular endurance","Flexibility"],[0,1,2],"",58],
+["“The ability to perform low-intensity, repetitive, total-body movements (walking, jogging, cycling, swimming) over an extended period of time” defines…",["Cardiopulmonary endurance","Muscle performance","Balance","Coordination"],0,"",58],
+["“The ability to move freely, without restriction” defines…",["Flexibility","Mobility","Stability","Balance"],0,"",58],
+["“The ability of structures or segments of the body to move or be moved, allowing ROM for functional activities (functional ROM)” defines…",["Mobility","Flexibility","Stability","Muscle performance"],0,"",58],
+["Passive mobility depends on…",["Soft tissue (contractile and noncontractile) extensibility","Neuromuscular activation","Cardiopulmonary endurance","Visual input"],0,"",58],
+["Active mobility requires neuromuscular activation in addition to soft-tissue extensibility.",0,true,"",58],
+["“The correct timing and sequencing of muscle firing combined with the appropriate intensity of contraction, leading to effective initiation, guiding, and grading of movement” defines…",["Coordination","Neuromuscular control","Stability","Balance"],0,"",58],
+["“Interaction of the sensory and motor systems that lets synergists, agonists, antagonists, stabilizers, and neutralizers anticipate or respond to proprioceptive and kinesthetic information” defines…",["Neuromuscular control","Coordination","Mobility","Muscle performance"],0,"…and then work in correct sequence to create coordinated movement.",58],
+["“The ability of the neuromuscular system, through synergistic muscle actions, to hold a body segment stationary or control a stable base during superimposed movement” defines…",["Stability","Balance","Coordination","Flexibility"],0,"",58],
+["Joint stability is…",["Maintenance of proper alignment of the bony partners of a joint by passive and dynamic components","The ability to move freely without restriction","Correct timing of muscle firing","Repetitive total-body movement"],0,"",58],
+["“The ability to align body segments against gravity to maintain or move the center of mass within the base of support without falling” defines…",["Balance/postural equilibrium","Stability","Mobility","Neuromuscular control"],0,"It also means moving the body in equilibrium with gravity through interaction of the sensory and motor systems.",58]
+]},
+{t:"Exercise safety & impairments",sl:"59–61",q:[
+["Which factors can affect exercise safety? (select all that apply)",["The patient’s health history and current health status","Medications","The environment","The accuracy of exercise performance","Patient education","The color of the exercise equipment"],[0,1,2,3,4],"The sixth listed factor is therapist safety.",59],
+["Medications are a safety concern because they can adversely affect…",["Balance and coordination","Joint capsule thickness","Collagen type","Synovial fluid viscosity"],0,"",59],
+["A safe exercise environment needs…",["Adequate space and a proper support surface","Bright music","A CPM machine","A mirror only"],0,"",59],
+["Accurate exercise performance includes… (select all that apply)",["Proper posture or alignment of the body","Correct movement patterns","Appropriate intensity, speed, and duration","Exercising to exhaustion every session"],[0,1,2],"",59],
+["For safety, the patient must be informed about… (select all that apply)",["The signs of fatigue","The relationship of fatigue to risk of injury","The importance of rest during and after exercise","How to skip the warm-up"],[0,1,2],"",59],
+["When applying manual resistance or a manual stretch, the therapist avoids work-related injury by using…",["Proper body mechanics and joint protection","Maximum speed","A CPM machine","Verbal cues only"],0,"",59],
+["Which body-system groups appear in Box 1.2 (common impairments managed with exercise)? (select all that apply)",["Musculoskeletal","Neuromuscular","Cardiovascular/pulmonary","Integumentary","Endocrine"],[0,1,2,3],"",60],
+["Pain with sustained physical activity (intermittent claudication) is listed under…",["Cardiovascular/pulmonary","Musculoskeletal","Neuromuscular","Integumentary"],0,"",60],
+["Skin hypomobility (e.g., immobile or adherent scarring) is listed under…",["Integumentary","Musculoskeletal","Neuromuscular","Cardiovascular/pulmonary"],0,"",60],
+["Abnormal tone (hypotonia, hypertonia, dystonia) is listed under…",["Neuromuscular","Musculoskeletal","Integumentary","Cardiovascular/pulmonary"],0,"",60],
+["In Box 1.2, limited ROM is due to… (select all that apply)",["Restriction of the joint capsule","Restriction of periarticular connective tissue","Decreased muscle length","Increased synovial fluid"],[0,1,2],"",60],
+["Which are musculoskeletal impairments in Box 1.2? (select all that apply)",["Muscle weakness/reduced torque production","Decreased muscular endurance","Joint hypermobility","Faulty posture","Muscle length/strength imbalances","Delayed motor development"],[0,1,2,3,4],"Delayed motor development is neuromuscular.",60],
+["Which are neuromuscular impairments in Box 1.2? (select all that apply)",["Impaired balance, postural stability, or control","Incoordination, faulty timing","Delayed motor development","Ineffective/inefficient functional movement strategies","Decreased aerobic capacity"],[0,1,2,3],"Decreased aerobic capacity is cardiovascular/pulmonary.",60],
+["Pain is listed under both musculoskeletal and neuromuscular impairments.",0,true,"",60],
+["Impaired circulation (lymphatic, venous, arterial) is listed under…",["Cardiovascular/pulmonary","Neuromuscular","Integumentary","Musculoskeletal"],0,"With decreased aerobic capacity (cardiopulmonary endurance).",60],
+["In Figure 1.2 (therapeutic exercise and the disablement process), which domains sit inside “quality of life”? (select all that apply)",["Functional limitations","Disability","Impairments","Pathology/pathophysiology"],[0,1],"",61],
+["In Figure 1.2, functional limitations are…",["Physical, psychological, social","Needs, desires, expectations","Disease, disorder, condition, abnormality","Cardiovascular, integumentary, neuromuscular"],0,"",61],
+["In Figure 1.2, disability (self or societal) relates to…",["Needs, desires, expectations","Physical, psychological, social","Disease, disorder, condition, abnormality","Risk factors"],0,"",61],
+["In Figure 1.2, impairments are grouped as… (select all that apply)",["Cardiovascular/pulmonary","Integumentary","Musculoskeletal","Neuromuscular","Psychological"],[0,1,2,3],"",61],
+["In Figure 1.2, pathology/pathophysiology includes… (select all that apply)",["Disease","Disorder","Condition","Abnormality","Expectations"],[0,1,2,3],"",61],
+["In Figure 1.2, therapeutic exercise acts on risk factors through…",["Prevention/risk reduction","Diagnosis","Referral","Re-examination"],0,"",61]
+]},
+{t:"Patient management & prognosis",sl:"62–69",q:[
+["Order the patient-management model (Figure 1.5) from the bottom step up:",["Examination → Evaluation → Diagnosis → Prognosis & plan of care → Intervention → Outcomes","Evaluation → Examination → Diagnosis → Intervention → Prognosis → Outcomes","Diagnosis → Examination → Evaluation → Intervention → Outcomes","Examination → Diagnosis → Evaluation → Intervention → Prognosis"],0,"",62],
+["Examination consists of… (select all that apply)",["History","Systems review","Tests and measures","Plan of care"],[0,1,2],"",62],
+["“Interpret findings to determine diagnosis, prognosis, and plan of care” is the step called…",["Evaluation","Examination","Intervention","Re-examination"],0,"",62],
+["Diagnosis in the model is…",["Identification of dysfunctions that will direct intervention","Taking the history","Scheduling follow-up","Coordinating and documenting care"],0,"It covers signs & symptoms, impairments, functional limitations, and disabilities.",62],
+["“Projection of optimal level and time frame for improvement” belongs to…",["Prognosis and plan of care","Diagnosis","Examination","Intervention"],0,"Prognosis/plan of care also covers patient management, anticipated goals and expected outcomes, frequency and duration, and discharge plans.",62],
+["In the model, intervention consists of… (select all that apply)",["Coordinate, communicate, and document","Patient/client instructions","Procedural interventions","Systems review"],[0,1,2],"",62],
+["Re-examination is used to… (select all that apply)",["Evaluate progress and outcomes","Modify the plan of care","Modify the intervention","Take the first history"],[0,1,2],"",62],
+["Referrals/consultations are made when there are…",["Problems outside the scope of PT practice, or a need for complementary services","Normal examination findings","Patients in the maintenance stage","Only discharged patients"],0,"",62],
+["In Box 1.8 (initial history), “hand and foot dominance” falls under…",["Growth and development","Demographic data","Social history","Functional status"],0,"With developmental history.",64],
+["“Expected destination after discharge” and “community accessibility” fall under…",["Living environment","Social history","Occupation/leisure","Demographic data"],0,"",64],
+["“Lifestyle health risks (smoking, substance abuse)” and “diet, exercise, sleep habits” fall under…",["General health status and lifestyle habits","Family history","Medications","Cognitive status"],0,"",64],
+["“Orientation, memory” and “communication” fall under…",["Cognitive/social/emotional status","Demographic data","Growth and development","Living environment"],0,"",64],
+["“History, onset, mechanism of injury, pattern and behavior of symptoms” falls under…",["Current conditions/chief complaints/concerns","Family history","Social history","Living environment"],0,"",64],
+["“Primary language” and “education” fall under…",["Demographic data","Social history","Cognitive status","Occupation/leisure"],0,"With age, sex, race, ethnicity.",64],
+["“Cultural background” and “family and caregiver resources” fall under…",["Social history","Demographic data","Living environment","Family history"],0,"",64],
+["“Current and previous employment” and “job/school-related activities” fall under…",["Occupation/leisure","Social history","Functional status","Demographic data"],0,"",64],
+["“Current/prior functional status in basic ADL and IADL” falls under…",["Functional status and activity level","Growth and development","Current conditions","Occupation/leisure"],0,"",64],
+["“Health risk factors” and “family illnesses” fall under…",["Family history","Social history","Medications","Demographic data"],0,"",64],
+["After the subjective and objective examination, you should know… (select all that apply)",["The patient’s general health status and its impact on function","The acuity or chronicity and severity of the condition","The impact of the physical environment on function","The patient’s social support systems","The exact discharge date"],[0,1,2,3],"Also: extent of impairments, current level of physical function vs. what is needed, and impact on social/emotional function.",67],
+["Which factors influence a patient’s prognosis (Box 1.12)? (select all that apply)",["Complexity, severity, acuity or chronicity of the condition","General health status, co-morbidities, and risk factors","Patient’s and/or family’s goals","Motivation, adherence, and response to previous interventions","Safety issues and concerns","The therapist’s years of experience"],[0,1,2,3,4],"The sixth listed factor is extent of support (physical, emotional, social).",66],
+["Extent of physical, emotional, and social support influences prognosis.",0,true,"",66],
+["The plan of care is an integral component of…",["The prognosis","The examination","The history","The systems review"],0,"",69],
+["Expected functional outcomes in the plan of care should be… (select all that apply)",["Meaningful","Utilitarian","Sustainable","Measurable","Vague"],[0,1,2,3],"",69],
+["The plan of care sets out… (select all that apply)",["Anticipated goals","Extent of improvement predicted and the time needed","Specific interventions","Proposed frequency and duration of interventions","Specific discharge plans","The systems review"],[0,1,2,3,4],"",69]
+]},
+{t:"Inactivity, terms & contraindications",sl:"70–76",q:[
+["Physical inactivity is the ____ leading cause of death worldwide.",["4th","1st","2nd","10th"],0,"",72],
+["Men are more inactive than women.",0,false,"Women are more inactive than men.",72],
+["Physical inactivity increases with age.",0,true,"",72],
+["Which are listed reasons for physical inactivity? (select all that apply)",["Time issue","Facilities not convenient","Too costly","Lack of confidence","Exercise not interesting/painful","Too much free time"],[0,1,2,3,4],"",72],
+["“Any bodily movement produced by skeletal muscles that requires energy expenditure” defines…",["Physical activity","Exercise","Physical fitness","Workload"],0,"",73],
+["Exercise is…",["A subset of PA performed to improve or maintain physical fitness","Any movement that uses energy","The ability to do daily tasks without fatigue","The same as physical fitness"],0,"",73],
+["“The ability to carry out daily tasks with vigor and alertness, without undue fatigue, and with ample energy to enjoy leisure time” defines…",["Physical fitness","Physical activity","Exercise","Endurance"],0,"",73],
+["All physical activity is exercise.",0,false,"Exercise is a subset of physical activity done to improve or maintain fitness.",73],
+["In Figure 2.8, physical activity affects health…",["Directly and through fitness","Only through fitness","Not at all","Only through medication"],0,"",74],
+["Which are mechanisms behind the benefits of PA? (select all that apply)",["Improves body composition","Enhances lipid/lipoprotein profile","Reduces systemic inflammation","Decreases blood coagulation","Improves coronary blood flow","Augments cardiac function","Increases blood coagulation"],[0,1,2,3,4,5],"",75],
+["Which is NOT listed among conditions PA benefits?",["Glaucoma","Osteoporosis","Hypertension","Diabetes mellitus"],0,"Listed: all-cause mortality, cancer, atherosclerotic vascular disease, mental health/obesity, diabetes mellitus, hypertension, osteoporosis.",75],
+["Which is an ABSOLUTE contraindication to exercise?",["Unstable angina","Moderate aortic stenosis","Complicated pregnancy","Cardiomyopathy"],0,"",76],
+["Which is a RELATIVE contraindication to exercise?",["Untreated or uncontrolled severe hypertension","Recent acute myocardial infarction","Acute congestive heart failure","Dissecting aortic aneurysm"],0,"",76],
+["Select all ABSOLUTE contraindications:",["Recent acute myocardial infarction","Ventricular tachycardia and other dangerous dysrhythmias","Recent systemic or pulmonary embolus","Active or suspected myocarditis or pericarditis","Moderate aortic stenosis","Chronic infectious disease (malaria, hepatitis)"],[0,1,2,3],"",76],
+["Select all RELATIVE contraindications:",["Uncontrolled metabolic disease (diabetes, thyroid) or electrolyte abnormality","Neuromuscular, musculoskeletal, or rheumatoid disease made worse by exercise","Cardiomyopathy","Complicated pregnancy","Unstable angina","Dissecting aortic aneurysm"],[0,1,2,3],"",76],
+["Chronic or recurrent infectious disease (e.g., malaria, hepatitis) is a(n)…",["Relative contraindication","Absolute contraindication","Indication for vigorous exercise","Not mentioned"],0,"",76],
+["Acute congestive heart failure is a(n)…",["Absolute contraindication","Relative contraindication","Indication for exercise","Not mentioned"],0,"",76],
+["Dissecting aortic aneurysm is a(n)…",["Absolute contraindication","Relative contraindication","Indication for exercise","Not mentioned"],0,"",76]
+]},
+{t:"Prescription flow & behavior change",sl:"77–82",q:[
+["Which are the exercise (PA) prescription steps? (select all that apply)",["Exercise assessment and prescription flow chart","Transtheoretical model / promoting PA","FITT-VP principle through PA recommendations and guidelines","Exercise session components","MRI screening"],[0,1,2,3],"",77],
+["In the flow chart, after the patient visits the clinic, the first step is identifying…",["The physical activity stage of change","The 1-RM","The CPM arc","The training zone"],0,"",78],
+["Next comes history and physical examination, patient goals, and the patient completing…",["An exercise assessment form","A GXT","A CPM trial","A 1-RM test"],0,"",78],
+["If the cardiovascular risk assessment is positive (yes), the next step is…",["A full cardiovascular risk assessment","Discharge","Vigorous exercise straight away","PROM"],0,"",78],
+["In the full CV risk assessment, a patient with diagnosed disease or symptoms of CVD needs…",["More tests, or cardiology referral","Vigorous exercise without testing","Stretching only","CPM"],0,"",78],
+["No disease and no symptoms, but more than 1 major risk factor:",["Moderate exercise is safe; consider supervision and monitoring","Vigorous exercise is safe without supervision","Exercise is contraindicated","Surgery is needed"],0,"",78],
+["A 35-year-old man with no disease, no symptoms, and no more than 1 major risk factor:",["Moderate or vigorous activity is safe","Moderate is safe; vigorous requires GXT","Needs cardiology referral","No exercise"],0,"Men under 40 and women under 50.",78],
+["A 55-year-old woman with no disease, no symptoms, and no more than 1 major risk factor:",["Moderate activity is safe; vigorous activity requires GXT","Moderate or vigorous activity is safe","Needs cardiology referral","Exercise is contraindicated"],0,"Men over 40 and women over 50.",78],
+["The age cut-offs used in the flow chart are…",["Men 40 years, women 50 years","Men 50, women 40","45 for both","65 for both"],0,"",78],
+["After the complete individual exercise prescription comes…",["Periodic follow-up","Immediate discharge","CPM","Surgery"],0,"",78],
+["Not active now and no intention to become active in the next 6 months:",["Precontemplation","Contemplation","Preparation","Action"],0,"",80],
+["Not active now but intends to become active in the next 6 months:",["Contemplation","Precontemplation","Preparation","Maintenance"],0,"",80],
+["Physically active now, but not to the recommended level:",["Preparation","Action","Contemplation","Maintenance"],0,"",80],
+["Active to the recommended level for less than 6 months:",["Action","Maintenance","Preparation","Contemplation"],0,"",80],
+["Active to the recommended level for more than 6 months:",["Maintenance","Action","Preparation","Contemplation"],0,"",80],
+["Order the stages of change in the transtheoretical model:",["Precontemplation → Contemplation → Preparation → Action → Maintenance","Contemplation → Precontemplation → Action → Preparation → Maintenance","Preparation → Contemplation → Action → Maintenance → Precontemplation","Precontemplation → Preparation → Contemplation → Maintenance → Action"],0,"",80],
+["The Five A’s model, in order, is…",["Assess, Advise, Agree, Assist, Arrange","Advise, Assess, Arrange, Agree, Assist","Ask, Advise, Assess, Assist, Arrange","Assess, Agree, Advise, Arrange, Assist"],0,"",79],
+["“Ask about current PA level, risk factors, readiness, beliefs, skills, and knowledge” is…",["Assess","Advise","Agree","Arrange"],0,"",82],
+["Which training principle is linked to Assess?",["Individuality","Feasibility","Awareness","Overload"],0,"",82],
+["“Give information about the personal health harms of inactivity and the benefits of PA” is…",["Advise","Assess","Agree","Assist"],0,"Training principle: awareness.",82],
+["“Select appropriate goals and methods based on the individual’s interest” is ____, linked to ____.",["Agree; feasibility","Assist; awareness","Advise; individuality","Arrange; feasibility"],0,"",82],
+["“Help the individual reach goals by gaining skills and confidence, with social and environmental support” is…",["Assist","Agree","Arrange","Advise"],0,"",82],
+["“Schedule follow-up for ongoing assistance and to adjust the plan as needed” is…",["Arrange","Assist","Agree","Assess"],0,"",82],
+["Which of the Five A’s are linked to the principle of awareness? (select all that apply)",["Advise","Assist","Arrange","Assess","Agree"],[0,1,2],"Assess = individuality; Agree = feasibility.",82],
+["Agree step for a patient in precontemplation:",["Ask if you can talk about physical activity in the future","Help make a plan and set a start date","Ask if they are ready to start another healthy behavior","Discuss the next steps"],0,"",81],
+["Agree step for a patient in preparation:",["Help the patient make a plan and set a start date","Ask permission to talk about PA in the future","Congratulate them","Refer them out"],0,"",81],
+["Agree step for a patient in action or maintenance:",["Ask if the patient is ready to start another healthy behavior","Ask permission to talk about PA in the future","Talk only about benefits","Set a start date"],0,"",81],
+["Advise step for a patient in action or maintenance:",["Congratulate them: they are doing one of the most important things they can for their health","Emphasize benefits as if PA were new to them","Suggest they help someone they care about get active","Tell them to stop"],0,"",81],
+["Advise step for contemplation/preparation, per the slide:",["Suggest the patient help someone he or she cares about get physically active","Ask permission to talk later","Congratulate them","Refer them for surgery"],0,"",81],
+["The PA advice on the Five-A’s slide is…",["30 min of moderate-intensity PA, 5 days per week","10 min of vigorous PA once a week","60 min of resistance training daily","2 hours of walking every day"],0,"",81],
+["Which are Assist actions? (select all that apply)",["Provide a written prescription and printed support materials","Provide social support","Identify barriers to change and offer problem solving","Teach skills / recommend coping strategies","Schedule a follow-up visit"],[0,1,2,3],"Scheduling follow-up is Arrange.",81],
+["Which are Arrange actions? (select all that apply)",["Schedule a follow-up visit","Provide telephone or e-mail reminders","Refer the patient for additional assistance","Identify barriers to change"],[0,1,2],"",81],
+["The initial conditioning phase lasts about…",["4–6 weeks","4–6 months","More than 6 months","1 week"],0,"",82],
+["Adaptations in the initial conditioning phase include… (select all that apply)",["Decrease in resting heart rate","More rapid recovery of resting heart rate after activity","Weekly increases in intensity","Increase in resting heart rate"],[0,1],"",82],
+["The improvement conditioning phase lasts about…",["4–6 months","4–6 weeks","12 months","2 weeks"],0,"",82],
+["In the improvement phase, the patient is progressed by…",["Raising duration to the desired length first, then increasing intensity","Raising intensity first, then duration","Lowering both","Keeping everything the same"],0,"Patients can be progressed to reach target heart rates or desired duration.",82],
+["Most patients enter the maintenance conditioning phase after…",["6 months of regular exercise","6 weeks","2 weeks","2 years"],0,"",82],
+["In the maintenance conditioning phase, patients need to keep increasing duration and intensity.",0,false,"They do not need to increase duration or intensity.",82]
+]},
+{t:"FITT-VP & intensity",sl:"83–88",q:[
+["Which is NOT part of the FITT-VP principle as listed on the slide?",["Tempo","Frequency","Pattern","Progression"],0,"Frequency, Intensity, Time, Type, Volume, Pattern, Progression.",83],
+["In FITT-VP, the two T’s stand for…",["Time and Type","Tempo and Training","Tension and Time","Type and Target"],0,"",83],
+["Activity volume equals…",["Frequency × Duration","Volume × Intensity","Intensity × Time","Sets × Reps"],0,"",84],
+["Workload (load) equals…",["Volume × Intensity","Frequency × Duration","Intensity ÷ Volume","Time × Type"],0,"",84],
+["On the FITT-VP slide, Pattern includes…",["Resting period and density","Absolute and relative","Accumulation","Volume and load"],0,"",83],
+["On the FITT-VP slide, Progression is linked to…",["Accumulation","Density","Absolute intensity","Type"],0,"",83],
+["On the FITT-VP slide, intensity is divided into…",["Absolute and relative","Light and heavy only","Concentric and eccentric","Aerobic and anaerobic"],0,"",83],
+["Intensity is…",["How hard a person works to do the activity","How often the person exercises","The mode of exercise","The rest period"],0,"",84],
+["Absolute intensity can be expressed in… (select all that apply)",["Liters of oxygen","METs","Kilojoules / kilocalories","% of the person’s own capacity"],[0,1,2],"% of capacity is relative intensity.",84],
+["Absolute intensity is…",["The force of muscle contraction, or the increase in energy required to do the activity","The person’s capacity to do the activity","The number of sessions per week","The rest between sets"],0,"",84],
+["Relative intensity focuses on…",["The person’s capacity to perform the activity","The absolute energy cost","The mode of exercise","Total volume"],0,"",84],
+["“Type” in FITT-VP is…",["The mode of exercise performed, connected with fitness capacity","The heart-rate zone","The number of reps","The rest interval"],0,"",84],
+["Light aerobic intensity is…",["20–39% VO₂R/HRR, 50–63% HRmax, RPE below 5 of 10","40–59% VO₂R/HRR, 64–76% HRmax, RPE 5–6 of 10","60–84% VO₂R/HRR, 77–93% HRmax, RPE 7 or more of 10","85–100% VO₂R"],0,"",85],
+["Moderate aerobic intensity is…",["40–59% VO₂R/HRR, 64–76% HRmax, RPE 5–6 of 10","20–39% VO₂R/HRR, 50–63% HRmax, RPE below 5 of 10","60–84% VO₂R/HRR, 77–93% HRmax, RPE 7 or more of 10","90–100% HRmax"],0,"",85],
+["Vigorous intensity by %HRmax is…",["77–93%","64–76%","50–63%","94–100%"],0,"",85],
+["Vigorous intensity by %VO₂R/HRR is…",["60–84%","40–59%","20–39%","85–100%"],0,"",85],
+["Vigorous intensity on the 0–10 RPE classification is…",["7 or more out of 10","5–6 out of 10","Below 5 out of 10","Only 10 out of 10"],0,"",85],
+["On the 10-point picture scale, moderate-intensity effort means…",["Moderate increase in heart rate and breathing; can “talk” while “walking”","Slow walking with frequent stopping","Large increase in heart rate and breathing","All-out effort"],0,"Light = slow walking with frequent stopping; vigorous = large increase in heart rate and breathing; 0 = sitting, no movement.",85],
+["On the “Measuring Exercise Intensity” table, the 0–10 scale runs from…",["0 = sitting to 10 = all-out effort","0 = sleeping to 10 = running","0 = rest to 10 = moderate","1 = sitting to 20 = maximal"],0,"",87],
+["Sitting equals…",["1 MET","0 METs","3 METs","6 METs"],0,"",87],
+["Easy activity is…",["3–4 on the 0–10 scale, under 3.0 METs, minimal increase in breathing and HR (e.g., easy walking)","5–6, 3.0–6.0 METs, noticeable increase (e.g., brisk walking)","7–8, over 6.0 METs, large increase (e.g., jogging)","9–10, maximal effort"],0,"",87],
+["Moderate activity in METs is…",["3.0–6.0 METs","Less than 3.0 METs","More than 6.0 METs","1 MET"],0,"",87],
+["Brisk walking is an example of…",["Moderate (5–6 on 0–10)","Easy (3–4)","Vigorous (7–8)","Maximal (10)"],0,"Moderate feels fairly easy to somewhat hard, with a noticeable increase in breathing and HR.",87],
+["Vigorous activity (7–8; over 6.0 METs) such as jogging produces…",["A large increase in breathing and heart rate, but not out of breath","Minimal increase","Only a noticeable increase","No change"],0,"It feels somewhat hard to hard.",87],
+["On the 0–10 RPE table, 3 = ____ and 5 = ____.",["moderate; hard","easy; very hard","somewhat hard; extremely hard","hard; moderate"],0,"0 complete rest, 1 very very easy, 2 easy, 3 moderate, 4 somewhat hard, 5 hard, 7 very hard, 10 extremely hard (almost maximal), then exhaustion.",88],
+["On the 0–10 RPE table, 10 is…",["Extremely hard (almost maximal)","Very hard","Hard","Complete rest"],0,"",88],
+["On the 0–10 RPE table, “somewhat hard” is…",["4","2","5","7"],0,"",88],
+["On the 0–10 RPE table, “very hard” is…",["7","5","4","10"],0,"",88]
+]},
+{t:"ACSM tables & summary",sl:"89–93",q:[
+["Resistance training: each major muscle group should be trained…",["2–3 days per week","Daily","Once a week","5–6 days per week"],0,"",89],
+["To improve strength in novice-to-intermediate exercisers, resistance intensity is…",["60–70% 1-RM (moderate-to-vigorous)","≥80% 1-RM","20–50% 1-RM","<50% 1-RM"],0,"",89],
+["Experienced strength trainers improving strength use…",["≥80% 1-RM (vigorous-to-very vigorous)","60–70% 1-RM","40–50% 1-RM","20–50% 1-RM"],0,"",89],
+["Older individuals beginning exercise to improve strength start at…",["40–50% 1-RM (very light-to-light)","≥80% 1-RM","60–70% 1-RM","<20% 1-RM"],0,"40–50% 1-RM may also benefit sedentary people starting a resistance program.",89],
+["To improve muscular endurance, resistance intensity is…",["<50% 1-RM (light-to-moderate)","≥80% 1-RM","60–70% 1-RM","100% 1-RM"],0,"",89],
+["To improve power in older adults, resistance intensity is…",["20–50% 1-RM","60–70% 1-RM","≥80% 1-RM","90–100% 1-RM"],0,"",89],
+["A specific duration (time) of resistance training has been shown to be most effective.",0,false,"No specific duration of training has been identified for effectiveness.",89],
+["Which resistance-exercise types are recommended? (select all that apply)",["Exercises involving each major muscle group","Multijoint exercises targeting agonist and antagonist groups, for all adults","Single-joint exercises, typically after multijoint exercises for that muscle group","Single-joint exercises only, before any multijoint exercise"],[0,1,2],"A variety of equipment and/or body weight can be used.",89],
+["To improve strength and power in most adults, repetitions should be…",["8–12","10–15","15–20","1–3"],0,"",89],
+["10–15 repetitions are effective for strength in…",["Middle-aged and older individuals starting exercise","Experienced athletes","Children only","Muscular endurance only"],0,"",89],
+["For muscular endurance, repetitions should be…",["15–20","8–12","10–15","3–5"],0,"",89],
+["Sets recommended for most adults to improve strength and power:",["2–4 sets","1 set only","2 sets or fewer","6–8 sets"],0,"",89],
+["A single set of resistance exercise can be effective, especially in older and novice exercisers.",0,true,"",89],
+["Sets effective for improving muscular endurance:",["2 or fewer","2–4","5–6","10"],0,"",89],
+["Rest between sets of resistance exercise:",["2–3 minutes","10–20 seconds","5–10 minutes","No rest"],0,"",89],
+["Rest between sessions for any single muscle group:",["At least 48 hours","At least 12 hours","At least 7 days","No rest needed"],0,"",89],
+["Resistance progression is…",["Gradual: greater resistance, and/or more reps per set, and/or more frequency","Rapid doubling of load each week","Never progressed","Only more sets"],0,"",89],
+["Flexibility exercise frequency:",["2–3 days/week or more, with daily being most effective","Once a week","Only after injury","Daily only for athletes"],0,"",90],
+["Flexibility intensity: stretch to the point of…",["Feeling tightness or slight discomfort","Sharp pain","No sensation at all","Maximal pain tolerance"],0,"",90],
+["Static stretch hold for most adults:",["10–30 s","30–60 s","3–6 s","2 min"],0,"",90],
+["In older individuals, a static stretch hold that may give greater benefit is…",["30–60 s","10–30 s","3–6 s","90–120 s"],0,"",90],
+["PNF stretching is…",["A 3–6 s light-to-moderate contraction (20–75% MVC) followed by a 10–30 s assisted stretch","A 30–60 s static hold only","A ballistic bounce","A 10 s maximal contraction followed by rest"],0,"",90],
+["Static (active or passive), dynamic, ballistic, and PNF flexibility exercises are each effective.",0,true,"A series of flexibility exercises for each major muscle-tendon unit is recommended.",90],
+["Recommended flexibility volume per exercise:",["60 s of total stretching time","10 s","5 minutes","30 s at most"],0,"",90],
+["Each flexibility exercise should be repeated…",["2–4 times","Once","8–12 times","15–20 times"],0,"",90],
+["Flexibility exercise is most effective when the muscle is warmed by… (select all that apply)",["Light-to-moderate aerobic activity","Moist heat packs","Hot baths","Ice packs"],[0,1,2],"",90],
+["Optimal methods for progressing flexibility exercise are well established.",0,false,"Methods for optimal progression are unknown.",90],
+["Neuromotor exercise frequency:",["2–3 days/week or more","Daily only","Once a month","5–7 days/week only"],0,"",91],
+["Neuromotor exercise time per day may need to be…",["20–30 min or more","5 min","2 hours","10 s"],0,"",91],
+["An effective intensity for neuromotor exercise has been determined.",0,false,"It has not been determined; optimal volume, pattern, and progression are also unknown.",91],
+["Neuromotor exercise includes… (select all that apply)",["Motor skills such as balance, agility, coordination, and gait","Proprioceptive exercise training","Multifaceted activities such as tai ji and yoga","Heavy 1-RM lifting"],[0,1,2],"",91],
+["Neuromotor training is recommended especially for older individuals to…",["Improve and maintain physical function and reduce falls","Increase 1-RM","Lose weight quickly","Raise resting heart rate"],0,"",91],
+["Neuromotor training is proven effective in younger and middle-aged individuals.",0,false,"Not established, but probable benefit.",91],
+["On the cardiovascular prescription form, moderate intensity is…",["40–60% VO₂max or HRR (Borg 13 = 60% HRR)","20–40% VO₂max or HRR","Above 60% (Borg 16 = 80% HRR)","90–100%"],0,"Low 20–40%; vigorous above 60%.",92],
+["On the form, Borg 16 corresponds to…",["80% HRR","60% HRR","40% HRR","100% HRR"],0,"",92],
+["Heart rate reserve (HRR) equals…",["Max HR − resting HR","Max HR + resting HR","220 − age","Resting HR × training %"],0,"",92],
+["Training-intensity heart rate (TI) equals…",["HRR × TI% + RHR","Max HR × TI%","HRR − RHR","(220 − age) × RHR"],0,"The training zone is the range between the lower- and upper-limit TI.",92],
+["Using the form: a 40-year-old woman (Max HR = 220 − age), resting HR 70 bpm. Target HR at 60%?",["136 bpm","108 bpm","142 bpm","116 bpm"],0,"Max HR = 180; HRR = 180 − 70 = 110; 110 × 0.60 + 70 = 136 bpm.",92],
+["As printed on the form, a man’s max HR is estimated as…",["205 − ½ age","220 − age","210 − age","200 − 2 × age"],0,"The form: women use 220 − age, men use 205 − ½ age.",92],
+["On the Borg 6–20 scale (form), moderate intensity is…",["13–15 (somewhat hard to hard)","6–12 (very, very light to fairly light)","16–20 (very hard to very, very hard)","1–3"],0,"",92],
+["On the Borg 6–20 scale, 17 (very hard) and 19 (very, very hard) indicate…",["Vigorous intensity","Moderate intensity","Low intensity","Rest"],0,"",92],
+["Summary aerobic guideline:",["150 min/week moderate (≥5 d/week, ≥30 min/day), or 75 min/week strenuous","60 min/week moderate","300 min/week vigorous only","30 min once a week"],0,"",93],
+["Summary aerobic volume target:",["≥500–1,000 MET-minutes per week","100 MET-minutes per week","5,000 MET-minutes per week","No target"],0,"The slide writes it as ≥500–1,000 MET·wk⁻¹.",93],
+["Summary strength guideline:",["Major muscle groups 2–3 times per week","Every muscle daily","Once a month","Small muscles only"],0,"",93],
+["Summary neuromotor guideline:",["2–3 times/week, 60 minutes or more a week","3 hours daily","10 min once a week","Not recommended"],0,"Balance, coordination, gait, agility, and proprioceptive training.",93],
+["Summary flexibility hold for adults vs. elderly:",["10–30 s for adults; 30–60 s for elderly","30–60 s for adults; 10–30 s for elderly","5 s for both","2 min for both"],0,"",93]
+]}
+];
+
+const Q=[];
+D.forEach((s,si)=>s.q.forEach((x,i)=>Q.push({id:si+"."+i,s:si,q:x[0],o:x[1],a:x[2],e:x[3]||"",p:x[4],k:x[1]===0?"tf":Array.isArray(x[2])?"multi":"one"})));
+const bySec=D.map((_,i)=>Q.filter(q=>q.s===i));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="te-qbank-v1";
+let st={ans:{},sec:-1,filter:"all",shuf:false};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&typeof v==="object"&&v.ans&&typeof v.ans==="object")st=Object.assign(st,v)}catch(e){}
+if(!(Number.isInteger(st.sec)&&st.sec>=-1&&st.sec<D.length))st.sec=-1;
+if(!["all","un","wrong"].includes(st.filter))st.filter="all";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(arr,r)=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
+const ord=q=>q.k==="tf"?[true,false]:shuffle(q.o.map((_,i)=>i),rng(hash(q.id+"~opts")));
+const L="ABCDEFGH";
+const srt=a=>[...a].sort((x,y)=>x-y);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const OK='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.5 10.4l3 3 6-6.6" fill="none" stroke="var(--onfill)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M6.5 6.5l7 7m0-7l-7 7" stroke="var(--onfill)" stroke-width="2.2" stroke-linecap="round"/></svg>';
+let list=[],idx=0,sel=new Set(),done=false,anim=true;
+
+$("secsel").innerHTML=`<option value="-1">All sections (${Q.length} questions)</option>`+D.map((s,i)=>`<option value="${i}">${esc(s.t)} · slides ${s.sl} (${bySec[i].length})</option>`).join("");
+$("sub").textContent=`${Q.length} questions in ${D.length} sections, built from Dr. Ala’ Aburub’s lecture slides. Answer, see right or wrong at once, and read why.`;
+
+function build(){
+  let p=st.sec<0?Q.slice():bySec[st.sec].slice();
+  if(st.filter==="un")p=p.filter(q=>!st.ans[q.id]);
+  else if(st.filter==="wrong")p=p.filter(q=>st.ans[q.id]&&!st.ans[q.id].ok);
+  if(st.shuf)shuffle(p,rng((Date.now()^0x5bd1e995)>>>0));
+  list=p;done=false;sel.clear();
+  const f=list.findIndex(q=>!st.ans[q.id]);idx=f<0?0:f;
+  save();anim=true;render();
+}
+function scope(){return st.sec<0?"all sections":D[st.sec].t}
+function stats(){
+  const an=Q.filter(q=>st.ans[q.id]),ok=an.filter(q=>st.ans[q.id].ok).length;
+  $("sA").textContent=`${an.length}/${Q.length}`;$("sC").textContent=ok;$("sW").textContent=an.length-ok;
+  $("sP").textContent=an.length?Math.round(ok/an.length*100)+"%":"–";
+}
+function tools(){
+  $("secsel").value=String(st.sec);
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===st.filter)));
+  $("shuf").setAttribute("aria-pressed",String(st.shuf));
+}
+function secs(){
+  $("secs").innerHTML=D.map((s,i)=>{const qs=bySec[i],an=qs.filter(q=>st.ans[q.id]),ok=an.filter(q=>st.ans[q.id].ok).length,n=qs.length;
+    return `<li><button class="sec${st.sec===i?" on":""}" data-s="${i}"><b>${esc(s.t)}</b><small>Slides ${s.sl} · ${an.length} of ${n} answered${an.length?` · ${Math.round(ok/an.length*100)}% right`:""}</small><span class="bar"><i style="width:${ok/n*100}%"></i><u style="width:${(an.length-ok)/n*100}%"></u></span></button></li>`}).join("");
+}
+function sheet(){
+  const sh=$("sheet");
+  $("sheetinfo").textContent=`${st.sec<0?"All sections":D[st.sec].t}${st.filter==="un"?", unanswered":st.filter==="wrong"?", wrong answers":""}${st.shuf?", shuffled":""}: ${list.length} question${list.length===1?"":"s"}. Tap a bubble to jump.`;
+  sh.innerHTML=list.map((q,i)=>{const a=st.ans[q.id];return `<button class="bub${a?(a.ok?" ok":" bad"):""}${i===idx&&!done?" cur":""}" data-i="${i}" aria-label="Question ${i+1}, ${a?(a.ok?"right":"wrong"):"not answered"}">${i+1}</button>`}).join("");
+  const c=sh.querySelector(".cur");
+  if(c&&(c.offsetTop<sh.scrollTop||c.offsetTop+c.offsetHeight>sh.scrollTop+sh.clientHeight))sh.scrollTop=c.offsetTop-sh.clientHeight/2;
+}
+function render(){
+  stats();tools();secs();sheet();
+  const c=$("card");
+  if(!list.length){
+    const msg=st.filter==="wrong"?"No wrong answers to review in "+scope()+".":st.filter==="un"?"Every question in "+scope()+" is answered.":"No questions here.";
+    c.innerHTML=`<p class="kind">Nothing to show</p><h2 class="q">${esc(msg)}</h2><div class="nav"><button class="btn pri" id="showall">Show all questions</button></div>`;return;
+  }
+  if(done){c.innerHTML=summary();return}
+  const q=list[idx],a=st.ans[q.id],sec=D[q.s];
+  const kind=q.k==="tf"?"True or false":q.k==="multi"?"Select all that apply":"Choose one";
+  const opts=ord(q).map((v,n)=>{
+    const lab=q.k==="tf"?(v?"True":"False"):q.o[v];let cls="",tag="";
+    if(a){
+      const isC=q.k==="multi"?q.a.includes(v):v===q.a,ch=q.k==="multi"?a.c.includes(v):a.c===v;
+      if(isC&&ch){cls="right";tag="Your answer ✓"}else if(isC){cls=q.k==="multi"?"missed":"right";tag=q.k==="multi"?"Missed":"Correct answer"}else if(ch){cls="wrong";tag="Your answer ✗"}else cls="dim";
+    }else if(q.k==="multi"&&sel.has(v))cls="picked";
+    const pressed=q.k==="multi"?` aria-pressed="${a?a.c.includes(v):sel.has(v)}"`:"";
+    return `<button class="opt ${cls}" data-n="${n}"${a?' aria-disabled="true"':""}${pressed}><span class="l">${L[n]}</span><span>${esc(lab)}</span>${tag?`<span class="tag">${tag}</span>`:""}</button>`}).join("");
+  let fb="";
+  if(a){
+    const ans=q.k==="tf"?esc(q.a?"True":"False"):q.k==="multi"?"<ul>"+q.a.map(i=>`<li>${esc(q.o[i])}</li>`).join("")+"</ul>":esc(q.o[q.a]);
+    fb=`<div class="fb ${a.ok?"ok":"bad"}"><p class="fh">${a.ok?OK+" Correct":NO+" Not quite"}</p>${a.ok?"":`<p><b>Correct answer:</b> ${q.k==="multi"?"":ans}</p>${q.k==="multi"?ans:""}`}${q.e?`<p>${esc(q.e)}</p>`:""}<p class="src">Slide ${q.p} · ${esc(sec.t)}</p></div>`;
+  }
+  c.innerHTML=`<div class="${anim?"fade":""}"><div class="meta"><span>${esc(sec.t)}</span><span>Question ${idx+1} of ${list.length} · slide ${q.p}</span></div>
+<p class="kind">${kind}</p><h2 class="q" id="qh">${esc(q.q)}</h2>
+<div class="opts ${q.k}" role="group" aria-labelledby="qh">${opts}</div>
+${q.k==="multi"&&!a?`<div class="row"><button class="btn pri" id="chk"${sel.size?"":" disabled"}>Check answer</button><span class="hint">Pick every correct option, then check.</span></div>`:""}
+<div aria-live="polite">${fb}</div>
+<div class="nav"><button class="btn" id="prv"${idx?"":" disabled"}>← Previous</button>${a?'<button class="btn" id="rq">Try this one again</button>':""}<button class="btn pri" id="nxt">${idx===list.length-1?"Finish set":"Next →"}</button></div></div>`;
+  anim=false;
+}
+function summary(){
+  const an=list.filter(q=>st.ans[q.id]),ok=an.filter(q=>st.ans[q.id].ok).length,bad=an.length-ok,skip=list.length-an.length;
+  const pct=an.length?Math.round(ok/an.length*100):0;
+  const wr=list.map((q,i)=>[q,i]).filter(([q])=>st.ans[q.id]&&!st.ans[q.id].ok);
+  return `<p class="kind">Set finished · ${esc(scope())}</p><div class="score"><b>${pct}%</b><span>${ok} right · ${bad} wrong${skip?` · ${skip} skipped`:""} · ${list.length} in this set</span></div>
+${wr.length?`<h3 class="h3">Questions you got wrong (tap to review)</h3><ol class="wl">${wr.map(([q,i])=>`<li><button class="lnk" data-jump="${i}">${esc(q.q)}</button></li>`).join("")}</ol>`:`<p>${an.length?"No wrong answers in this set. Well done.":"You skipped every question in this set."}</p>`}
+<div class="nav">${wr.length?'<button class="btn pri" id="retry">Retry the wrong ones</button>':""}<button class="btn" id="again">Back to question 1</button>${st.sec>=0&&st.sec<D.length-1?'<button class="btn" id="nextsec">Next section →</button>':""}</div>`;
+}
+function top(){const c=$("card");if(c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
+function focusId(id){const el=$(id);if(el)el.focus({preventScroll:true})}
+function pick(n){
+  const q=list[idx];if(!q||done||st.ans[q.id])return;
+  const v=ord(q)[n];if(v===undefined)return;
+  if(q.k==="multi"){sel.has(v)?sel.delete(v):sel.add(v);render();const b=$("card").querySelector(`.opt[data-n="${n}"]`);if(b)b.focus({preventScroll:true});return}
+  st.ans[q.id]={c:v,ok:v===q.a};save();render();focusId("nxt");
+}
+function check(){
+  const q=list[idx];if(!q||done||q.k!=="multi"||st.ans[q.id]||!sel.size)return;
+  const c=srt(sel),ans=srt(q.a);st.ans[q.id]={c,ok:c.length===ans.length&&c.every((v,i)=>v===ans[i])};sel.clear();save();render();focusId("nxt");
+}
+function go(d){
+  if(done){if(d<0){done=false;idx=list.length-1}else return}
+  else if(d>0){if(idx<list.length-1)idx++;else done=true}
+  else if(idx>0)idx--;
+  sel.clear();anim=true;render();top();
+}
+$("card").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.classList.contains("opt"))return pick(+b.dataset.n);
+  if(b.dataset.jump!==undefined){idx=+b.dataset.jump;done=false;anim=true;render();top();return}
+  switch(b.id){
+    case "chk":check();break;
+    case "nxt":go(1);break;
+    case "prv":go(-1);break;
+    case "rq":delete st.ans[list[idx].id];sel.clear();save();render();break;
+    case "retry":list.filter(q=>st.ans[q.id]&&!st.ans[q.id].ok).forEach(q=>delete st.ans[q.id]);st.filter="un";build();top();break;
+    case "again":idx=0;done=false;anim=true;render();top();break;
+    case "nextsec":st.sec++;st.filter="all";build();top();break;
+    case "showall":st.filter="all";build();break;
+  }
+});
+$("side").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.i!==undefined){idx=+b.dataset.i;done=false;sel.clear();anim=true;render();top()}
+  else if(b.dataset.s!==undefined){st.sec=+b.dataset.s;build();top()}
+});
+$("secsel").addEventListener("change",e=>{st.sec=+e.target.value;build()});
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{st.filter=b.dataset.f;build()}));
+$("shuf").addEventListener("click",()=>{st.shuf=!st.shuf;build()});
+$("reset").addEventListener("click",()=>{$("cscope").textContent=scope();$("confirm").hidden=false;$("cno").focus()});
+$("cno").addEventListener("click",()=>{$("confirm").hidden=true});
+$("cyes").addEventListener("click",()=>{(st.sec<0?Q:bySec[st.sec]).forEach(q=>delete st.ans[q.id]);$("confirm").hidden=true;build()});
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest("select,input,textarea"))return;
+  const k=e.key.toLowerCase(),q=list[idx];
+  if(k==="arrowright"){go(1);e.preventDefault()}
+  else if(k==="arrowleft"){go(-1);e.preventDefault()}
+  else if(k==="enter"){
+    if(e.target.closest("button"))return;
+    if(!q||done)return;
+    if(!st.ans[q.id]&&q.k==="multi"&&sel.size)check();else if(st.ans[q.id])go(1);
+    e.preventDefault();
+  }
+  else if(q&&!done&&!st.ans[q.id]){
+    let n=-1;
+    if(/^[1-8]$/.test(k))n=+k-1;else if(k.length===1&&L.toLowerCase().includes(k))n=L.toLowerCase().indexOf(k);
+    if(q.k==="tf"&&k==="t")n=0;if(q.k==="tf"&&k==="f")n=1;
+    if(n>=0&&n<ord(q).length){pick(n);e.preventDefault()}
+  }
+});
+build();
+}
+</script>
+</body>
+</html>
