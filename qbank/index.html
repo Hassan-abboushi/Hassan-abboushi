@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neurodevelopment Question Bank</title>
+<meta name="claude:search" content="A practice question bank and flashcard deck on early nervous system development, neural tube defects and infant motor development from birth to 12 months. Answer multiple-choice, true/false and typed questions with instant right or wrong feedback and explanations, then flip flashcards. A neural-tube drawing fills in as each section is mastered, like a study quiz app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical study tool; encouraging, never noisy
+   IDEA: an anatomy practice booklet where the embryo's neural tube is the progress bar
+   PICTURE: five-segment neural tube (vesicles to spinal cord), each segment a section that fills with mastery
+   COLOUR and TYPE: white ground, deep ink-blue band, tissue rose tube, green right / red wrong; Figtree
+   LAYOUT: header band with tube; section chips; one card at a time; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--ink:light-dark(#18202e,#e8ecf3);--mut:light-dark(#5a6475,#9aa4b6);--band:light-dark(#13315c,#0b1d38);--rose:#e2647a;--rose2:light-dark(#f6d3da,#4a2530);--line:light-dark(#e3e7ee,#263046);--card:light-dark(#f7f8fb,#161d2c);--ok:light-dark(#127a45,#4cc98a);--okb:light-dark(#e3f6ec,#123222);--no:light-dark(#c22b2b,#ff7b7b);--nob:light-dark(#fde8e8,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+header{background:var(--band);color:#fff}
+.hd{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+.sub{color:#c9d6ee;margin:0 0 18px;max-width:48ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{background:transparent;color:#fff;border:2px solid #ffffff55}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
+.fig{position:relative;min-height:230px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.pri{background:var(--rose);border-color:var(--rose);color:#fff}
+main{max-width:860px;margin:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font-size:14px;min-height:40px;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-bottom:10px}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--rose);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.tag{font-size:13px;color:var(--mut);margin-bottom:6px}
+.qt{font-size:clamp(19px,2.4vw,23px);line-height:1.3;font-weight:600;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;font-weight:400;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--bg)}
+.opts b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:13px}
+.opts button.ok{border-color:var(--ok);background:var(--okb)}.opts button.no{border-color:var(--no);background:var(--nob)}
+.opts button:disabled{cursor:default;color:var(--ink)}
+input[type=text]{width:100%;font:16px Figtree,system-ui,sans-serif;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;display:none}.fb.ok{display:block;background:var(--okb);border-left:5px solid var(--ok)}.fb.no{display:block;background:var(--nob);border-left:5px solid var(--no)}
+.fb strong{display:block;font-size:18px}.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--no)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.sum{text-align:center}.big{font-size:clamp(44px,8vw,64px);font-weight:800;line-height:1;color:var(--rose)}
+.rows{display:grid;gap:8px;margin:18px 0;text-align:left}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:10px;align-items:center;font-size:14px}
+.row .m{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.row .m i{display:block;height:100%;background:var(--ok)}
+.row span:last-child{text-align:right}
+.flip{perspective:1200px;cursor:pointer;min-height:300px}
+.fi{position:relative;min-height:300px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);background:var(--card)}
+.face.back{transform:rotateY(180deg);background:var(--rose2)}
+.face h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0;text-wrap:balance}
+.face p{white-space:pre-line;margin:0;font-size:17px}
+.hint{color:var(--mut);font-size:13px;margin-top:14px}
+.known{color:var(--ok);font-weight:600}
+.hide{display:none!important}
+@media(max-width:700px){.hd{grid-template-columns:1fr}.fig{min-height:170px}.row{grid-template-columns:minmax(0,1fr) 70px 44px}}
+@media(prefers-reduced-motion:reduce){.fi,.prog i{transition:none}}
+</style></head><body>
+<header class="band"><div class="hd"><div>
+<h1>Early nervous system &amp; motor development</h1>
+<p class="sub">Practice every fact from the four lectures. Each answer is marked right or wrong straight away, with the reason. The neural tube fills in as you master each section.</p>
+<div class="tabs"><button id="tQ" aria-pressed="true">Question bank</button><button id="tF" aria-pressed="false">Flashcards</button></div>
+</div><div class="fig"><svg id="tube" role="img" aria-label="Neural tube progress by section"></svg></div></div></header>
+<main class="band">
+<div class="chips" id="chips"></div>
+<section id="quiz"></section>
+<section id="flash" class="hide"></section>
+</main>
+<script>
+const SECTIONS={A:"Embryology & brain vesicles",B:"Neural tube defects & folic acid",C:"Foundations of motor development",D:"Milestones: birth–6 months",E:"Motor development: 6–12 months"};
+const Q=[
+// ---------- A
+["A","mc","During gastrulation, how many primary germ layers differentiate?",["Two","Three","Four","Five"],1,"Three primary germ layers: endoderm, mesoderm, ectoderm."],
+["A","mc","Which is the innermost germ layer?",["Ectoderm","Mesoderm","Endoderm","Neuroectoderm"],2,"Endoderm = innermost; mesoderm = middle; ectoderm = outermost."],
+["A","mc","The endoderm gives rise to:",["Muscles, bones and heart","Epithelial lining of GI and respiratory tracts, liver and pancreas","Brain, spinal cord and epidermis","Blood vessels and connective tissue"],1,"Endoderm → epithelial lining of gastrointestinal & respiratory tracts + organs like liver and pancreas."],
+["A","mc","The mesoderm gives rise to:",["Liver and pancreas","Brain and peripheral nerves","Muscles, bones, connective tissue, heart and blood vessels","Epidermis of the skin"],2,"Mesoderm (middle layer) → musculoskeletal & cardiovascular components: muscles, bones, CT, heart, blood vessels."],
+["A","mc","The nervous system develops from which germ layer?",["Endoderm","Mesoderm","Ectoderm","All three equally"],2,"Ectoderm (outermost) → brain, spinal cord, peripheral nerves, and epidermis of skin."],
+["A","tf","Besides the nervous system, the ectoderm also forms the epidermis of the skin.",true,"True — ectoderm gives rise to the nervous system AND the epidermis."],
+["A","mc","The nervous system develops from specialized ectodermal tissue through which processes?",["Gastrulation and cleavage","Neural induction and neurulation","Myelination and synaptogenesis","Segmentation and fusion"],1,"Neural induction and neurulation."],
+["A","mc","Development of the nervous system begins in which week of gestation?",["First","Second","Third","Fifth"],2,"Begins in the 3rd week with a thickening of the ectoderm (neural plate)."],
+["A","in","The thickening of the ectoderm that begins nervous system development is called the ______.",["neural plate"],"Neural plate."],
+["A","mc","When the neural plate folds inward, the longitudinal groove formed is the:",["Neural crest","Neural groove","Neural canal","Primitive streak"],1,"The plate folds inward → longitudinal neural groove."],
+["A","mc","The raised edges of the neural plate are called:",["Neural folds","Neural crests","Somites","Brain vesicles"],0,"Raised edges = neural folds."],
+["A","tf","As development continues, the neural folds increase in height and meet to form the neural tube.",true,"True (Figure 2)."],
+["A","mc","Primary brain vesicles develop during which weeks?",["1st–2nd","3rd–4th","5th–6th","8th–10th"],1,"3rd–4th week: anterior part of neural tube → three primary brain vesicles."],
+["A","mc","Which part of the neural tube develops into the primary brain vesicles?",["Posterior part","Anterior part","Middle part","Whole tube equally"],1,"Anterior part → three enlarged areas named for their relative positions."],
+["A","mc","The three primary brain vesicles are:",["Telencephalon, diencephalon, mesencephalon","Prosencephalon, mesencephalon, rhombencephalon","Metencephalon, myelencephalon, mesencephalon","Forebrain, cerebellum, medulla"],1,"Prosencephalon (forebrain), mesencephalon (midbrain), rhombencephalon (hindbrain)."],
+["A","mc","The prosencephalon is also called the:",["Midbrain","Hindbrain","Forebrain","Brainstem"],2,"Prosencephalon = forebrain (pros- = before)."],
+["A","mc","The rhombencephalon is the:",["Hindbrain","Forebrain","Midbrain","Spinal cord"],0,"Rhombencephalon = hindbrain (rhomb- = behind)."],
+["A","mc","The prefix 'mes-' in mesencephalon means:",["Before","Behind","Middle","Distant"],2,"mes- = middle → midbrain."],
+["A","mc","The prefix 'pros-' means:",["After","Before","Through","Marrow"],1,"pros- = before."],
+["A","mc","Secondary brain vesicles begin to develop during which week?",["Third","Fourth","Fifth","Eighth"],2,"5th week."],
+["A","mc","The prosencephalon develops into which secondary vesicles?",["Metencephalon and myelencephalon","Telencephalon and diencephalon","Telencephalon and mesencephalon","Diencephalon and metencephalon"],1,"Prosencephalon → telencephalon + diencephalon."],
+["A","mc","The rhombencephalon develops into which secondary vesicles?",["Metencephalon and myelencephalon","Telencephalon and diencephalon","Mesencephalon and metencephalon","Diencephalon and myelencephalon"],0,"Rhombencephalon → metencephalon + myelencephalon."],
+["A","tf","The mesencephalon divides into two secondary brain vesicles.",false,"False — the prosencephalon and rhombencephalon each divide into two; the mesencephalon stays as the mesencephalon (5 secondary vesicles total)."],
+["A","mc","How many secondary brain vesicles are there in total?",["Three","Four","Five","Six"],2,"Telencephalon, diencephalon, mesencephalon, metencephalon, myelencephalon = 5."],
+["A","mc","The prefix 'tel-' (telencephalon) means:",["Through","Distant","After","Middle"],1,"tel- = distant."],
+["A","mc","The prefix 'di-' (diencephalon) means:",["Two","Through","Before","Behind"],1,"di- = through."],
+["A","mc","The prefix 'met-' (metencephalon) means:",["After","Marrow","Middle","Distant"],0,"met- = after."],
+["A","mc","The prefix 'myel-' (myelencephalon) means:",["Muscle","Marrow","Behind","Sheath"],1,"myel- = marrow."],
+["A","mc","The area of the neural tube inferior to the myelencephalon gives rise to:",["Medulla oblongata","Pons","Spinal cord","Cerebellum"],2,"Below the myelencephalon → spinal cord."],
+["A","mc","The telencephalon develops into:",["Thalamus and hypothalamus","Cerebral hemispheres including the basal ganglia","Pons and cerebellum","Medulla oblongata"],1,"Telencephalon → cerebral hemispheres incl. basal ganglia; houses paired lateral ventricles."],
+["A","mc","The paired lateral ventricles are housed in structures derived from the:",["Diencephalon","Telencephalon","Mesencephalon","Metencephalon"],1,"Telencephalon houses the paired lateral ventricles."],
+["A","tf","The basal ganglia derive from the diencephalon.",false,"False — basal ganglia are part of the cerebral hemispheres, from the telencephalon."],
+["A","mc","The diencephalon develops into:",["Thalamus, hypothalamus and epithalamus","Cerebral cortex and basal ganglia","Midbrain","Pons and cerebellum"],0,"Diencephalon → thalamus, hypothalamus, epithalamus."],
+["A","mc","The mesencephalon develops into the midbrain, which surrounds the:",["Lateral ventricles","Fourth ventricle","Aqueduct of the midbrain (cerebral aqueduct)","Central canal of spinal cord"],2,"Midbrain surrounds the cerebral aqueduct."],
+["A","mc","The metencephalon becomes:",["Medulla oblongata","Pons and cerebellum","Thalamus","Midbrain"],1,"Metencephalon → pons + cerebellum; houses part of the 4th ventricle."],
+["A","mc","The myelencephalon develops into:",["Pons","Cerebellum","Medulla oblongata","Spinal cord"],2,"Myelencephalon → medulla oblongata; houses the remainder of the 4th ventricle."],
+["A","mc","Which two secondary vesicles share the fourth ventricle?",["Telencephalon & diencephalon","Mesencephalon & metencephalon","Metencephalon & myelencephalon","Diencephalon & mesencephalon"],2,"Metencephalon houses part of the 4th ventricle; myelencephalon houses the remainder."],
+["A","in","The cerebellum derives from which secondary brain vesicle?",["metencephalon"],"Metencephalon → pons and cerebellum."],
+["A","in","The thalamus derives from which secondary brain vesicle?",["diencephalon"],"Diencephalon → thalamus, hypothalamus, epithalamus."],
+// ---------- B
+["B","mc","Neural tube defects (NTDs) are birth defects in which:",["The neural crest fails to migrate","An opening in the spinal cord or brain remains from early development","The brain vesicles fuse abnormally","Myelin fails to form"],1,"NTD = an opening in the spinal cord or brain remains; occurs when the neural tube does not close completely."],
+["B","mc","Which NTD affects the spine?",["Anencephaly","Encephalocele","Spina bifida","Iniencephaly"],2,"Spina bifida affects the spine."],
+["B","mc","Which NTD results in little to no brain?",["Anencephaly","Encephalocele","Iniencephaly","Meningocele"],0,"Anencephaly → little to no brain."],
+["B","mc","Which NTD affects the skull?",["Spina bifida","Encephalocele","Iniencephaly","Myelomeningocele"],1,"Encephalocele affects the skull."],
+["B","mc","Which NTD results in severe neck problems?",["Anencephaly","Encephalocele","Iniencephaly","Spina bifida occulta"],2,"Iniencephaly → severe neck problems."],
+["B","tf","NTDs are one of the most common birth defects.",true,"True."],
+["B","mc","In spina bifida, the laminae of which vertebrae fail to develop normally and unite at the midline?",["C1 and/or C2","T12 and/or L1","L5 and/or S1","S3 and/or S4"],2,"Laminae of L5 and/or S1 fail to unite at the midline."],
+["B","mc","The most common location of spina bifida is the:",["Neck","Middle back","Lower back","Skull"],2,"Lower back most common; in rare cases middle back or neck."],
+["B","tf","Spina bifida has one definitive cause: folate deficiency.",false,"False — many risk factors but NO definitive cause."],
+["B","mc","Folate (folic acid) is vitamin:",["B1","B6","B9","B12"],2,"Folate = vitamin B9."],
+["B","mc","Getting enough folic acid helps prevent up to what percentage of NTDs?",["30%","50%","70%","100%"],2,"Up to 70%."],
+["B","mc","All of the following are listed risk factors for spina bifida EXCEPT:",["Low folate before conception and in early pregnancy","Vitamin B12 deficiency","Low pre-pregnancy BMI","Maternal diabetes (pre-existing, insulin-requiring or poorly controlled)"],2,"It's HIGHER pre-pregnancy BMI (obesity) that strongly increases risk."],
+["B","tf","Low vitamin B12 can impair proper neural tube closure.",true,"True — B12 deficiency is a listed risk factor."],
+["B","mc","The two main forms of spina bifida are:",["Occulta and cystica","Meningocele and encephalocele","Aperta and clausa","Anencephaly and iniencephaly"],0,"Spina bifida occulta and spina bifida cystica (meningocele, myelomeningocele)."],
+["B","mc","Spina bifida cystica includes:",["Occulta and meningocele","Meningocele and myelomeningocele","Anencephaly and encephalocele","Iniencephaly only"],1,"Cystica = meningocele + myelomeningocele."],
+["B","mc","Which is the least serious form of spina bifida?",["Myelomeningocele","Meningocele","Spina bifida occulta","Encephalocele"],2,"Occulta is the least serious."],
+["B","mc","The only visible evidence of spina bifida occulta is usually:",["A large fluid-filled sac","A small dimple with a tuft of hair in the overlying skin","Paralysis of the legs","A groove down the skull"],1,"A small dimple with a tuft of hair."],
+["B","tf","Spina bifida occulta has a sac protruding from the back.",false,"False — occulta has NO sac."],
+["B","tf","In spina bifida occulta, the spinal cord and meninges are not involved.",true,"True — vertebral defect only; usually no abnormality of the spinal cord."],
+["B","mc","In spina bifida occulta, which part of the vertebra fails to close?",["Vertebral body","Posterior elements of the vertebral arch","Transverse processes","Intervertebral disc"],1,"Posterior elements of the vertebral arch fail to close."],
+["B","tf","Persons with spina bifida occulta usually have no neurological impairments.",true,"True — no or only mild signs."],
+["B","mc","Why is it called spina bifida 'cystica'?",["It contains cysts in the cord","A cystlike sac protrudes from the backbone","It is caused by a cyst","It only affects the cyst of the skull"],1,"Protrusion of meninges and/or cord forms a cystlike sac."],
+["B","mc","In meningocele, the sac contains:",["Spinal cord and nerve roots","Meninges and cerebrospinal fluid","Brain tissue","Nothing — there is no sac"],1,"Meninges + CSF; spinal cord remains in the vertebral canal."],
+["B","tf","In meningocele, the spinal cord remains in the vertebral canal.",true,"True (Figure 8)."],
+["B","mc","Long-term outlook in meningocele is usually:",["Severe paralysis","Unlikely long-term health problems because the nervous system is undamaged","Death in infancy","Always hydrocephalus"],1,"Nervous system remains undamaged → unlikely long-term problems."],
+["B","mc","In myelomeningocele, the sac contains:",["Only CSF","Only meninges","Spinal cord and/or its nerve roots","Brain tissue"],2,"Cord and/or nerve roots in the sac (meningomyelocele)."],
+["B","mc","In myelomeningocele, neurological problems are more serious when:",["The patient is older","The cyst is larger and contains more neural structures","The cyst is in the neck","Folic acid was taken"],1,"Larger cyst + more neural structures → more serious."],
+["B","mc","Which malformation is listed as a clinical feature of myelomeningocele?",["Dandy-Walker","Arnold-Chiari","Klippel-Feil","Sprengel"],1,"Arnold-Chiari malformation."],
+["B","mc","Which is NOT one of the 7 listed clinical features of myelomeningocele?",["Osteoporosis","Neuropathic fracture","Spinal deformity","Cataracts"],3,"Listed: neurological defects, functional movement related to level, musculoskeletal impairments, osteoporosis, neuropathic fracture, spinal deformity, Arnold-Chiari."],
+["B","mc","In myelomeningocele, functional movement is related to:",["Age of mother","Level of the lesion","Size of skull","Sex of the child"],1,"Functional movement related to the level."],
+["B","mc","Anencephaly is the absence of:",["Spinal cord","A major portion of the brain, skull and scalp","Only the cerebellum","The vertebral laminae"],1,"Absence of major portion of brain, skull and scalp."],
+["B","mc","Anencephaly results when which end of the neural tube fails to close?",["Caudal (tail) end","Rostral (head) end","Middle","Both ends"],1,"Rostral (head) end."],
+["B","mc","Anencephaly usually occurs between which days after conception?",["10th–13th","17th–20th","23rd–26th","35th–40th"],2,"Usually between the 23rd and 26th day."],
+["B","mc","Anencephaly is classified as a:",["Cephalic disorder","Spinal disorder","Metabolic disorder","Muscle disorder"],0,"Cephalic disorder resulting from an NTD."],
+["B","in","Encephalocele is also known as cranium ______.",["bifidum"],"Cranium bifidum."],
+["B","mc","Encephalocele is characterized by:",["Missing brain","Sac-like protrusions of brain and its membranes through openings in the skull","A dimple with hair on the back","Neck hyperextension"],1,"Sac-like protrusions of brain + membranes through skull openings."],
+["B","mc","Where can encephaloceles cause a groove?",["Down the middle of the skull, between forehead and nose, or back of skull","Lower back only","Along the ribs","Only the neck"],0,"Middle of skull, between forehead and nose, or back of skull; severity depends on location."],
+["B","mc","General recommendation for anyone who could become pregnant (U.S. Public Health Service):",["40 mcg folic acid daily","400 mcg folic acid daily","4,000 mcg daily","40,000 mcg daily"],1,"400 mcg daily; supported by Institute of Medicine and US Preventive Services Task Force."],
+["B","mc","After a previous pregnancy with an NTD, the recommended daily folic acid when planning another pregnancy is:",["400 mcg","1,000 mcg","4,000 mcg","10,000 mcg"],2,"4,000 mcg daily."],
+["B","mc","When should the 4,000 mcg regimen start and stop?",["At conception until delivery","1 month before pregnancy through the first 3 months of pregnancy","3 months before until 1 month of pregnancy","Only in the third trimester"],1,"Start 1 month before becoming pregnant; continue through first 3 months."],
+["B","tf","A woman with a past NTD pregnancy who is NOT planning pregnancy should take 400 mcg daily.",true,"True."],
+["B","mc","Which organizations support the 400 mcg recommendation?",["WHO and UNICEF","Institute of Medicine and US Preventive Services Task Force","AAP and CDC only","FDA and NIH"],1,"Institute of Medicine and USPSTF (recommendation by U.S. Public Health Service)."],
+// ---------- C
+["C","mc","Motor development is best defined as:",["Change in body size","Change over time in movement abilities, control, coordination, posture and functional mobility","A list of milestones","Growth in height and weight"],1,"Motor development = change over time in movement abilities, control, coordination, posture, functional mobility."],
+["C","mc","'Growth' refers to:",["Change in movement control","Change in body size (e.g. length or weight)","An observable functional skill","Cultural competence"],1,"Growth = change in body size."],
+["C","mc","A motor milestone is:",["Change in body size","An observable functional skill (e.g. sitting without support)","A diagnosis","A reflex"],1,"Milestone = observable functional skill."],
+["C","tf","A milestone is a complete description of the child's movement ability.",false,"False — a milestone is a marker of development, not a complete description."],
+["C","mc","Walking at 12 months and obtaining a driver's license at 18 years are examples of:",["Cultural milestones","Physical age-graded tasks","Reflexes","Cognitive tasks"],1,"Physical age-graded tasks (life span approach)."],
+["C","mc","In the life span approach, biological plasticity is accompanied by cultural competence, producing a:",["Linear dynamic","Gain/loss dynamic","Fixed sequence","Critical period"],1,"Gain/loss dynamic."],
+["C","tf","Life span approach: no one period of life can be understood without its relationship to what came before and what lies ahead.",true,"True."],
+["C","mc","The most useful way to measure change in development is:",["Height","Age","Weight","IQ"],1,"Age — universally recognized marker of biologic, psychological and social progression."],
+["C","mc","Infancy spans:",["First 6 months","First year","Initial 2 years after birth","First 5 years"],2,"Infancy = initial 2 years of life."],
+["C","mc","During infancy the infant establishes:",["Identity and intimacy","Trust with caregivers and learns autonomy","Industry","Generativity"],1,"Trust with caregivers + learns to be autonomous."],
+["C","tf","The infant uses sensory information to cue movement, and movement to explore the environment — so the home must be baby proofed.",true,"True."],
+["C","mc","WHO window (1st–99th percentile) for sitting without support:",["3.8–9.2 months","4.8–11.4 months","5.2–13.5 months","8.2–17.6 months"],0,"Sitting without support: 3.8–9.2 months."],
+["C","mc","WHO window for standing with assistance:",["3.8–9.2 months","4.8–11.4 months","6.9–16.9 months","5.9–13.7 months"],1,"Standing with assistance: 4.8–11.4 months."],
+["C","mc","WHO window for hands-and-knees crawling:",["5.2–13.5 months","5.9–13.7 months","4.8–11.4 months","6.9–16.9 months"],0,"Hands-and-knees crawling: 5.2–13.5 months."],
+["C","mc","WHO window for walking with assistance:",["5.2–13.5 months","5.9–13.7 months","6.9–16.9 months","8.2–17.6 months"],1,"Walking with assistance: 5.9–13.7 months."],
+["C","mc","WHO window for standing alone:",["4.8–11.4 months","5.9–13.7 months","6.9–16.9 months","8.2–17.6 months"],2,"Standing alone: 6.9–16.9 months."],
+["C","mc","WHO window for walking alone:",["6.9–16.9 months","8.2–17.6 months","9–12 months","12–18 months"],1,"Walking alone: 8.2–17.6 months."],
+["C","mc","In the WHO windows, which of the six milestones starts earliest?",["Standing with assistance","Sitting without support","Hands-and-knees crawling","Walking with assistance"],1,"Order: sitting w/o support → standing w/ assistance → crawling → walking w/ assistance → standing alone → walking alone."],
+["C","mc","Correct WHO order of the six gross motor milestones:",["Sit → crawl → stand w/ assist → walk w/ assist → walk alone → stand alone","Sit → stand w/ assist → crawl → walk w/ assist → stand alone → walk alone","Crawl → sit → stand alone → walk w/ assist → stand w/ assist → walk alone","Sit → crawl → walk w/ assist → stand w/ assist → stand alone → walk alone"],1,"Sitting, standing with assistance, crawling, walking with assistance, standing alone, walking alone."],
+["C","tf","Development has patterns, but timing varies.",true,"True — sequence & variability."],
+["C","mc","Vestibular and proprioceptive input belong to which influence on infant movement?",["Body systems","Sensory information","Social/environmental","Cognition & motivation"],1,"Sensory information: vision, touch, vestibular, proprioceptive."],
+["C","mc","Strength, body proportions and postural control belong to:",["Body systems","Sensory information","Social/environmental","Cognition & motivation"],0,"Body systems."],
+["C","mc","Caregiver interaction, space, task and objects belong to:",["Body systems","Sensory information","Social/environmental","Cognition & motivation"],2,"Social/environmental."],
+["C","mc","Attention, intention, curiosity and goal belong to:",["Body systems","Sensory","Social/environmental","Cognition & motivation"],3,"Cognition & motivation."],
+["C","tf","Observed movement reflects a single system acting alone.",false,"False — motor development does not occur in isolation; movement reflects interacting influences."],
+["C","mc","Which three processes are influenced by a person's intellectual ability?",["Growth, maturation, aging","Motor development, motor control, motor learning","Reflexes, reactions, milestones","Sensation, perception, action"],1,"Motor development, motor control, motor learning."],
+["C","tf","Just as cognition affects motor development, the motor system can affect cognition.",true,"True."],
+["C","mc","Close interrelation of which two structures parallels the protracted development of the motor system?",["Basal ganglia and thalamus","Prefrontal cortex and cerebellum","Brainstem and spinal cord","Hippocampus and amygdala"],1,"Prefrontal cortex and cerebellum."],
+["C","mc","Piek et al. (2008) found that motor development between birth and 4 years predicted:",["Height at school age","Cognitive performance at school age","Risk of NTDs","Walking age"],1,"Predicted cognitive performance at school age."],
+["C","mc","According to Hack and Fanaroff (2000), the two most negative outcomes of prematurity and low birth weight are:",["Obesity and diabetes","Impaired motor and cognitive development","Vision and hearing loss","Spina bifida and anencephaly"],1,"Impaired motor and cognitive development."],
+["C","mc","Which researchers linked motor development and subsequent cognitive ability?",["Diamond (2000), Piek et al. (2008), Pitcher et al. (2011)","Piaget and Erikson","Andreatta (2006) only","Martin (1989)"],0,"Diamond 2000, Piek 2008, Pitcher 2011."],
+["C","mc","The two theories of motor development presented are:",["Maturational and reflex-hierarchy","Dynamical systems theory and neuronal group selection","Behaviorism and cognitivism","Piagetian and psychoanalytic"],1,"DST and neuronal group selection."],
+["C","mc","Dynamical systems theory states that movement:",["Is purely reflexive","Emerges from the interaction of multiple body systems","Is controlled by the cortex alone","Is genetically fixed"],1,"Movement emerges from interaction of multiple systems: biomechanics, nervous system, environment, task."],
+["C","mc","In DST, acquisition of postural control and balance is driven by:",["Reflex maturation","Specific task demands and the demands of gravity","Parental teaching","Myelination only"],1,"Task demands + gravity."],
+["C","mc","Which is NOT one of the elements DST incorporates?",["Biomechanical aspects of the mover","Nervous system status","Environmental context and task","Blood type"],3,"DST: biomechanics, nervous system, environment, task."],
+["C","mc","Neuronal group selection was proposed by:",["Martin (1989)","Andreatta (2006)","Piek (2008)","Hack (2000)"],1,"Andreatta, 2006."],
+["C","mc","Neuronal group selection proposes motor skills result from:",["Reflexes only","Interaction of developing body dynamics and brain structure/function","Cultural teaching","Muscle strength alone"],1,"Body dynamics + structure/function of brain; brain's networks are sculpted to match efficient movement solutions."],
+["C","tf","In neuronal group selection, the brain's structures are changed by how the body is used (moved).",true,"True."],
+["C","mc","Theory into practice: when an infant's trunk is supported, the infant can:",["Use hands only for balance","Direct more effort toward reaching","Not move arms","Walk"],1,"With support → effort toward reaching; without postural control → hands used to stabilize."],
+["C","tf","Developmental concepts (cephalocaudal, proximodistal etc.) are strict laws of development.",false,"False — they are guiding thoughts to organize information, not laws."],
+["C","mc","Postural development tends to proceed:",["Caudal to cephalic, distal to proximal","Cephalic to caudal, proximal to distal","Distal to proximal only","Randomly"],1,"Cephalic → caudal and proximal → distal."],
+["C","mc","In cephalocaudal development, head control begins with:",["Trunk control","Neck movements, followed by trunk control","Leg kicking","Hand grasp"],1,"Neck movements then trunk control."],
+["C","mc","In the embryo, closure of the primitive spinal cord occurs first in the:",["Lumbar area","Cervical area, then toward head and tail","Sacral area","Thoracic area only"],1,"Cervical first, then both directions (Martin, 1989)."],
+["C","mc","What can be a rate-limiting factor in early motor development?",["Leg strength","Postural control of the head and neck","Grasp","Vision"],1,"Head and neck control — if not mastered, subsequent motor skills are affected."],
+["C","tf","A directional tendency like cephalocaudal is a rigid rule and a diagnostic test.",false,"False — caution: not a rigid rule or a diagnostic test."],
+["C","mc","In proximal-to-distal development, what is the stable base for head movement above and limb movements distally?",["Pelvis","Trunk","Feet","Shoulders only"],1,"The trunk (axis/midline)."],
+["C","mc","Early in development, reaching with the upper extremities is possible only with:",["Standing","External trunk support (e.g. infant seat)","Prone position","Crawling"],1,"Only with external trunk support."],
+["C","mc","The two general concepts of development are:",["Dissociation and reciprocal interweaving","Flexion and extension","Growth and maturation","Reflex and reaction"],0,"Dissociation and reciprocal interweaving."],
+["C","mc","Dissociation means development proceeds from:",["Specific to mass movements","Mass to specific, simple to complex","Distal to proximal","Extension to flexion"],1,"Mass → specific / simple → complex."],
+["C","mc","Correct biomechanical sequence of early movement patterns:",["Antigravity flexion → physiologic flexion → antigravity extension","Physiologic flexion → antigravity extension → antigravity flexion","Antigravity extension → antigravity flexion → physiologic flexion","Physiologic extension → antigravity flexion → antigravity extension"],1,"Physiological flexion → antigravity extension → antigravity flexion."],
+["C","mc","Lifting the head and upper trunk in prone is an example of:",["Physiological flexion","Antigravity extension","Antigravity flexion","Dissociation"],1,"Antigravity extension."],
+["C","mc","Active flexion of limbs toward the body against gravity is:",["Physiological flexion","Antigravity extension","Antigravity flexion","Reciprocal interweaving"],2,"Antigravity flexion."],
+["C","mc","The flexed resting posture common in newborns is:",["Antigravity flexion","Physiological flexion","Antigravity extension","ATNR"],1,"Physiological flexion."],
+// ---------- D
+["D","tf","The absence of a milestone at the expected age is a diagnosis.",false,"False — a milestone is a reference, not a diagnosis or a fixed deadline."],
+["D","mc","Milestones describe skills that:",["Every child must show on a set day","Most children demonstrate by a specified age","Only premature infants show","Are diagnostic cut-offs"],1,"Skills most children demonstrate by a specified age."],
+["D","mc","Key principle: what warrants follow-up?",["Any late milestone","Persistent concerns, loss of skills, or atypical movement patterns","A single bad observation","Crawling late"],1,"Persistent concerns, loss of skills, or atypical patterns."],
+["D","mc","Clinically, a milestone should be used as:",["A fixed deadline","A prompt to observe and discuss progress","A diagnosis","Proof of normal development"],1,"Consider age & history, observe in more than one position, follow concerns with screening."],
+["D","mc","Which is typical at 0–2 months?",["Pushes up on straight arms","Spontaneous limb movement and brief head lifting in prone","Rolls tummy to back","Leans on hands in sitting"],1,"0–2 m: spontaneous limb movement, brief head lifting in prone, early antigravity control."],
+["D","mc","Which is typical around 4 months?",["Steadier head when held; pushes up on forearms; emerging rolling","Independent sitting","Cruising","Pincer grasp"],0,"~4 m: steadier head when held, forearm support, emerging rolling."],
+["D","mc","Which is typical around 6 months?",["Brief head lifting only","Pushes up on straight arms, rolls tummy to back, leans on hands in sitting","Walking alone","Superior pincer"],1,"~6 m: straight-arm push-up, tummy-to-back roll, propped sitting."],
+["D","tf","Skills emerge through overlap, not as isolated switches at one exact age.",true,"True."],
+["D","mc","Which functional building block 'provides a base for postural control and rotation'?",["Head & neck","Trunk & pelvis","Upper-limb support","Whole-body movement"],1,"Trunk & pelvis."],
+["D","mc","'Bear weight through forearms or hands in prone and sitting' describes which building block?",["Head & neck","Trunk & pelvis","Upper-limb support","Whole-body movement"],2,"Upper-limb support."],
+["D","mc","'Orient and hold the head against gravity' describes:",["Head & neck","Trunk & pelvis","Upper-limb support","Whole-body movement"],0,"Head & neck."],
+["D","mc","By 2 months, which is expected?",["Mature head control","Moves both arms and legs; begins to lift head in prone","Rolling","Sitting"],1,"Do NOT expect mature head control at 2 months."],
+["D","mc","Prone at ~4 months:",["Early head lift only","Raises head and upper chest supported on forearms","Pushes up with straight arms","Creeps"],1,"Forearm support."],
+["D","mc","Prone at ~6 months:",["Early head lift","Forearm support","Pushes up with straighter (extended) arms, elevating chest further","Belly crawling only"],2,"Extended-arm support."],
+["D","mc","Which muscles lift the head briefly in early prone?",["Neck flexors","Neck extensors","Abdominals","Hip flexors"],1,"Neck extensors."],
+["D","mc","Around 2 months, head control is shown by:",["Holds head up when on tummy","Flexing head from supine","Head steady when held","Pull to stand"],0,"Holds head up when on tummy."],
+["D","mc","Around 4 months, head control is shown by:",["Holds head steady without support when held","Flexing head in pull-to-sit","Brief head lifting only","No head control"],0,"Holds head steady when held."],
+["D","mc","Ability to flex the head from supine (head alignment in pull-to-sit) appears around:",["2 months","4 months","5 months","9 months"],2,"~5 months."],
+["D","mc","Rolling requires:",["Arm strength only","Head turning, weight shift, and trunk & pelvic rotation","Standing balance","Pincer grasp"],1,"Rolling reflects head, trunk and pelvic orientation — not just arm strength."],
+["D","mc","An 'en-bloc' (log) roll is one in which:",["The upper and lower trunk rotate separately","Body segments move together","Only the legs move","The infant rolls from sitting"],1,"En-bloc = body segments move together; segmental = differentiated trunk rotation."],
+["D","mc","By 6 months, the CDC lists rolling:",["Back to tummy","Tummy to back","Both directions segmentally","Not yet"],1,"Tummy to back."],
+["D","mc","At ~6 months in sitting, the infant:",["Sits independently with free hands","Leans on hands to support herself","Cannot sit at all","Moves in and out of sitting"],1,"Leans on hands — hands enlarge base of support; balance not fully independent."],
+["D","mc","Using the hands for support in sitting means:",["Balance is fully independent","The hands enlarge the base of support; balance is not yet independent","A neurological problem","Mature sitting"],1,"Hands enlarge the BOS."],
+["D","mc","Hand regard: the infant first recognizes the hands at:",["Birth","2 months","4 months","6 months"],1,"2 months, when hands enter the field of vision."],
+["D","mc","The ATNR is triggered by:",["Touch to the palm","Head turning","Sound","Tilting"],1,"Head turning → arm on the face side extends."],
+["D","mc","In ATNR, which arm extends?",["Skull-side arm","Face-side arm","Both arms","Neither"],1,"Face side — perfect place to be seen (hand regard)."],
+["D","mc","The ATNR usually disappears between:",["1–2 months","3–4 months","5–7 months","10–12 months"],2,"5–7 months (begins in the womb)."],
+["D","mc","The first type of grasp seen in the infant is:",["Pincer","Radial-digital","Reflexive palmar grasp","Three-jaw chuck"],2,"Reflexive — in response to touch."],
+["D","mc","The reflexive palmar grasp is best elicited by touch on which side of the palm?",["Radial","Ulnar","Thenar","Dorsal"],1,"Especially the ulnar side."],
+["D","mc","At 0–6 months, leg observation includes:",["Cruising","Spontaneous kicking with hip and knee flexion/extension","Walking","Creeping"],1,"Spontaneous kicking; flexion/extension at hips & knees; both sides; variation."],
+["D","mc","Which is NOT one of the 'Observe like a PT' checklist items?",["Symmetry","Variability","Support required","Hair color"],3,"Position, antigravity control, symmetry, variability, support required, change over time."],
+["D","mc","Which context should be recorded?",["Age, prematurity/corrected age, health history, state, opportunity to move","Parents' income only","Only weight","Blood type"],0,"Record age, corrected age, health history, state, opportunity to move."],
+["D","tf","In observation, move from interpretation to description.",false,"False — move from DESCRIPTION to interpretation. Describe before you interpret; don't diagnose from one clip."],
+["D","mc","Case: A 5-month-old holds head steady when held, pushes up on forearms in prone, has NOT rolled tummy-to-back, and kicks both legs. Best interpretation?",["Definite motor delay — refer immediately","Skills match ~4-month level; tummy-to-back rolling is a 6-month milestone, so continue observing over time","Abnormal head control","Should be walking"],1,"Rolling tummy-to-back is listed by 6 months; use milestones as a guide, not a cut-off; monitor progression."],
+["D","mc","In the milestone summary, at 4 months whole-body/transitions:",["Rolls tummy to back","Emerging postural control; rolling may begin","Cruising","Moves both arms and legs only"],1,"4 m: emerging postural control; rolling may begin."],
+// ---------- E
+["E","mc","Developmental landscape: 'vertical mobility' (pull to stand, cruise) characterizes:",["~6 months","7–9 months","10–12 months","0–3 months"],2,"10–12 months."],
+["E","mc","'Mobile trunk & hands' (dynamic sitting, segmental rolling, voluntary reach) characterizes:",["~6 months","7–9 months","10–12 months","0–2 months"],1,"About 7–9 months."],
+["E","mc","At ~6 months in prone, arm support elevates the trunk for:",["Feeding","Visual exploration","Breathing","Sleeping"],1,"Visual exploration; infant develops extensor control and begins to pivot/shift weight."],
+["E","tf","At ~6 months in supine, hands and feet become accessible during exploration.",true,"True."],
+["E","mc","Segmental rolling typically develops at:",["2–4 months","6–8 months","10–12 months","12–18 months"],1,"6–8 months."],
+["E","mc","Segmental rolling uses:",["Whole body moving as a log","Separate upper and lower trunk rotations","Only arm push","Only leg kick"],1,"Dissociation of upper and lower trunk."],
+["E","mc","Which rolling usually comes first?",["Supine to prone","Prone to supine","Both together","Side to sitting"],1,"Prone-to-supine generally precedes supine-to-prone."],
+["E","mc","In an early roll, what shifts the center of mass?",["Leg kick","Head movement (gravity helps change position)","Grasp","Vision"],1,"Head movement shifts COM; gravity helps."],
+["E","mc","In analyzing a roll, the INITIATION phase focuses on:",["Trunk & pelvis","Head & shoulder","New support base","Feet"],1,"Initiation: head & shoulder; Transition: trunk & pelvis; Completion: new support base."],
+["E","mc","Looking for upper/lower trunk dissociation and pelvic rotation belongs to which roll phase?",["Initiation","Transition","Completion","Preparation"],1,"Transition."],
+["E","tf","In rolling, movement quality matters as much as arriving in the new position.",true,"True."],
+["E","mc","Independent sitting means:",["Sitting with hand support","Sitting without hand support when placed","Moving into sitting alone","Sitting in an infant seat"],1,"Without hand support when placed."],
+["E","mc","What helps distinguish functional sitting?",["Rounded trunk","A straight trunk and ability to turn head and trunk","Hands on floor","Wide-legged W sitting"],1,"Straight trunk + head/trunk turning."],
+["E","mc","Dynamic sitting typically develops at:",["4–5 months","7–8 months","10–11 months","12–14 months"],1,"7–8 months."],
+["E","mc","Which protective response begins to emerge in dynamic sitting (7–8 months)?",["Forward protective","Lateral protective","Backward protective","Parachute in standing"],1,"Lateral protective reactions."],
+["E","mc","Better active trunk stability in sitting allows:",["Wider base of support","Narrower base of support","More hand propping","Less reaching"],1,"A narrower BOS becomes possible."],
+["E","mc","Ring sitting, half-long sitting and long sitting illustrate:",["Abnormal postures","Different bases of support","Grasp patterns","Gait stages"],1,"Different bases of support."],
+["E","tf","Moving into sitting independently is the same skill as sitting when placed.",false,"False — they are distinct skills."],
+["E","mc","Shifting weight over one arm in transitions permits:",["Rest","The opposite arm to move or reach","Standing","Rolling back"],1,"Opposite arm free to reach."],
+["E","mc","Locomotion on the belly with the trunk near the ground is:",["Creeping","Crawling","Cruising","Scooting"],1,"Crawling = belly crawling."],
+["E","mc","Locomotion on hands and knees with reciprocal alternating limbs is:",["Crawling","Creeping","Cruising","Walking"],1,"Creeping = on all fours."],
+["E","mc","Upright sideways locomotion at furniture is:",["Crawling","Creeping","Cruising","Walking"],2,"Cruising."],
+["E","mc","WHO mean age for reciprocal creeping:",["6.5 months (SD 1.2)","8.5 months (SD 1.7)","10.5 months (SD 2.0)","12.1 months (SD 1.8)"],1,"8.5 months, SD 1.7."],
+["E","mc","In reciprocal creeping:",["Same-side arm and leg move together","Opposite arm and leg move in a coordinated alternating pattern","Arms only pull","Body drags"],1,"Opposite arm & leg; other pair supports weight; trunk stabilizes."],
+["E","tf","All typically developing infants belly crawl before creeping.",false,"False — some belly crawl first, others go straight to creeping, others skip both and move toward standing."],
+["E","mc","In early 2022, which organizations removed crawling from milestone checklists?",["WHO and UNICEF","CDC and AAP","APTA and NIH","USPSTF and IOM"],1,"CDC and AAP."],
+["E","mc","Which is NOT a reason crawling was removed from the checklists?",["Dearth of normative data","Inconsistent definitions of crawling","Crawling causes injury","Lack of evidence all typical children crawl"],2,"Reasons: lack of normative data, inconsistent definitions, variable onset timing, no evidence all children crawl."],
+["E","mc","Pulling to stand is described as:",["Slow, with long time in kneeling","A rapid transition with little time in true knee standing or half-kneeling","Always through half-kneeling","Done without support"],1,"Rapid; little time in knee standing or half-kneeling."],
+["E","mc","Early standing posture: legs are typically:",["Adducted","Abducted for a wider BOS (like struts of a tower)","Crossed","Internally rotated"],1,"Abducted for wider base."],
+["E","mc","Toes clawing the floor and flaring upward in early standing are:",["Pathological reflexes","Equilibrium reactions of the feet","Babinski signs","Spasticity"],1,"Equilibrium reactions of the feet."],
+["E","mc","Many infants pull to stand and begin cruising by:",["6–7 months","8–9 months","10–11 months","14–15 months"],2,"10–11 months."],
+["E","tf","Cruising is synonymous with independent walking.",false,"False — cruising is upright supported mobility, not independent walking."],
+["E","mc","WHO mean age for independent walking cited by the textbook:",["10.2 months (SD 1.5)","12.1 months (SD 1.8)","14.0 months (SD 2.2)","18 months"],1,"12.1 months, SD 1.8."],
+["E","mc","Traditional range for independent walking:",["8–10 months","10–12 months","12–18 months","18–24 months"],2,"About 12–18 months."],
+["E","mc","Which is a feature of the novice walker?",["Narrow base","Arms in high guard with scapular adduction","Heel strike","Arm swing"],1,"Novice: wide BOS, LE abducted & externally rotated, arms high guard + scapular adduction, pronounced lumbar lordosis."],
+["E","mc","In novice gait, the lower limbs are:",["Adducted and internally rotated","Abducted and externally rotated","Crossed","Hyperflexed"],1,"Abducted and externally rotated."],
+["E","mc","Which spinal posture may be visible in a novice walker?",["Pronounced lumbar lordosis","Kyphosis","Scoliosis","Flat back"],0,"Pronounced lumbar lordosis."],
+["E","mc","AAP position on mobile sit-in baby walkers:",["Recommended from 6 months","Strongly advises against and calls for a ban on manufacture and sale","Neutral","Only use with supervision"],1,"Strongly advises against; called for complete ban."],
+["E","mc","Infant walkers allow speeds of more than:",["1 foot/second","3 feet/second","10 feet/second","1 mile/hour"],1,">3 feet per second — danger even with an adult nearby."],
+["E","mc","Leading cause of severe head injuries from walkers:",["Tipping over","Rolling down stairs","Burns","Drowning"],1,"Stairs."],
+["E","tf","Baby walkers help children learn to walk earlier.",false,"False — no developmental benefit; can delay sitting, crawling, and independent walking."],
+["E","mc","Early reaching is dominated by:",["Distal finger movements","Proximal arm movement","Wrist movements","Thumb opposition"],1,"Proximal arm movement; refines over time."],
+["E","mc","Purposeful reaching for a desired toy is present around:",["3 months","6 months","9 months","12 months"],1,"~6 months."],
+["E","mc","Hand-to-hand transfer becomes possible at:",["3–4 months","5–6 months","9–10 months","12 months"],1,"5–6 months (with stabilization)."],
+["E","mc","Reaching forearm position progresses from:",["Supinated to pronated","Mid-pronated to more supinated","Neutral to pronated","Pronated only"],1,"Mid-pronated → more supinated."],
+["E","tf","Reaching and grasping are related but distinct components.",true,"True."],
+["E","mc","Grasp at ~6 months:",["Voluntary palmar grasp","Radial-palmar","Radial-digital","Inferior pincer"],0,"Voluntary palmar — object held in palm; larger objects."],
+["E","mc","Grasp at ~7 months:",["Voluntary palmar","Radial-palmar","Radial-digital","Superior pincer"],1,"Radial-palmar: radial hand + thumb; small cube."],
+["E","mc","Grasp at ~9 months:",["Radial-palmar","Radial-digital","Three-jaw chuck","Palmar reflex"],1,"Radial-digital: fingertips, thumb opposition; small objects."],
+["E","mc","Grasp at 9–12 months where the thumb contacts the lateral side of the index finger:",["Superior pincer","Inferior pincer","Radial-digital","Three-jaw chuck"],1,"Inferior pincer — tiny objects."],
+["E","mc","Superior pincer grasp (~1 year) is:",["Thumb against side of index","Thumb tip and index tip oppose (tip-to-tip)","Thumb + index + middle","Whole palm"],1,"Tip-to-tip."],
+["E","mc","In the radial-palmar grasp, the thumb:",["Opposes","Adducts","Abducts fully","Is not used"],1,"Thumb adducts; object partly supported against palm."],
+["E","mc","What develops in the radial-digital grasp?",["Thumb adduction","Thumb opposition; ends of digits control the object","Reflexive grasp","Release"],1,"Thumb opposition; digit ends control object instead of palm."],
+["E","mc","The shift from palm to finger-based control reflects:",["Reflex integration","Greater fractionation of hand movement","Weaker muscles","Visual loss"],1,"Greater fractionation."],
+["E","mc","Three-jaw chuck uses which digits?",["Thumb and index","Thumb, index and middle","Index and middle","All five"],1,"Thumb, index, middle; wrist extended; ~12 months."],
+["E","mc","During a three-jaw chuck the wrist is:",["Flexed","Extended","Ulnarly deviated","Neutral and limp"],1,"Wrist extended."],
+["E","mc","Voluntary release generally appears around:",["3–5 months","5–6 months","7–9 months","12–15 months"],2,"7–9 months."],
+["E","mc","Voluntary release depends on controlled:",["Wrist, finger and thumb flexion","Wrist, finger and thumb extension","Shoulder abduction","Elbow flexion"],1,"Extension of wrist, fingers, thumb."],
+["E","mc","What can assist early voluntary release?",["External support (caregiver hand or highchair tray)","Wearing gloves","Lying supine","ATNR"],0,"External support assists release."],
+["E","mc","Object transfer demonstrates:",["Unilateral dominance","Bilateral coordination","Reflex grasp","Visual regard"],1,"Bilateral coordination; initially one hand stabilizes as the other takes."],
+["E","mc","If both hands are needed to support the trunk in sitting:",["Bimanual play increases","Fewer opportunities remain for bimanual toy play","Grasp matures faster","Trunk rotation improves"],1,"Posture and hand function are linked."],
+["E","mc","Key synthesis (9–12 months): reciprocal creeping is:",["Obligatory","Common but not obligatory","Abnormal","Rare"],1,"Common but not obligatory; floor strategies are diverse."],
+["E","tf","More stable head and trunk control permit increasingly accurate hand use.",true,"True — hand function develops with postural control."]
+];
+const FC=[
+["A","3 germ layers & what they form","Endoderm (inner): GI/respiratory epithelium, liver, pancreas\nMesoderm (middle): muscle, bone, CT, heart, vessels\nEctoderm (outer): brain, spinal cord, peripheral nerves, epidermis"],
+["A","Processes forming the nervous system","Neural induction and neurulation (from specialized ectoderm)"],
+["A","When does NS development begin? First structure?","3rd week of gestation — thickening of ectoderm = neural plate"],
+["A","Neural plate → neural tube steps","Plate folds inward → neural groove; raised edges = neural folds; folds rise & meet → neural tube"],
+["A","Primary brain vesicles (when + names)","3rd–4th week, from anterior neural tube:\nProsencephalon (forebrain, pros- = before)\nMesencephalon (midbrain, mes- = middle)\nRhombencephalon (hindbrain, rhomb- = behind)"],
+["A","Secondary brain vesicles (when)","5th week — 5 vesicles total"],
+["A","Prosencephalon divides into","Telencephalon (tel- = distant) + Diencephalon (di- = through)"],
+["A","Rhombencephalon divides into","Metencephalon (met- = after) + Myelencephalon (myel- = marrow)"],
+["A","Telencephalon →","Cerebral hemispheres incl. basal ganglia; houses paired lateral ventricles"],
+["A","Diencephalon →","Thalamus, hypothalamus, epithalamus"],
+["A","Mesencephalon →","Midbrain, surrounding the cerebral aqueduct (aqueduct of the midbrain)"],
+["A","Metencephalon →","Pons + cerebellum; houses part of 4th ventricle"],
+["A","Myelencephalon →","Medulla oblongata; houses remainder of 4th ventricle"],
+["A","Neural tube inferior to myelencephalon →","Spinal cord"],
+["B","Neural tube defect (NTD)","Birth defect where an opening in spinal cord or brain remains — neural tube doesn't close completely. One of the most common birth defects."],
+["B","4 types of NTD","Spina bifida (spine)\nAnencephaly (little/no brain)\nEncephalocele (skull)\nIniencephaly (severe neck problems)"],
+["B","Spina bifida — definition & site","Laminae of L5 and/or S1 fail to develop & unite at midline. Most common: lower back; rarely middle back or neck."],
+["B","Spina bifida risk factors","No definitive cause. Folate (B9) deficiency, B12 deficiency, pre-pregnancy obesity (high BMI), maternal diabetes (pre-existing, insulin-requiring, poorly controlled)"],
+["B","Folic acid prevents up to…","70% of NTDs"],
+["B","Spina bifida types","Occulta; Cystica (meningocele + myelomeningocele)"],
+["B","Spina bifida occulta","Posterior vertebral arch fails to close; no sac; cord/meninges not involved; least serious; sign = small dimple + tuft of hair; usually no neuro impairment"],
+["B","Spina bifida cystica","Protrusion of meninges and/or cord through laminar defect → cystlike sac protruding from backbone"],
+["B","Meningocele","Sac = meninges + CSF; cord stays in vertebral canal; NS undamaged → unlikely long-term problems"],
+["B","Myelomeningocele","Sac contains spinal cord and/or nerve roots (meningomyelocele). Bigger cyst + more neural structures = worse"],
+["B","7 clinical features of myelomeningocele","1 Neurological defects\n2 Functional movement related to level\n3 Musculoskeletal impairments\n4 Osteoporosis\n5 Neuropathic fracture\n6 Spinal deformity\n7 Arnold-Chiari malformation"],
+["B","Anencephaly","Absence of major part of brain, skull & scalp; cephalic disorder; rostral (head) end fails to close, usually day 23–26 after conception"],
+["B","Encephalocele","= Cranium bifidum. Sac-like protrusion of brain + membranes through skull openings. Groove: middle of skull, forehead–nose, or back of skull. Severity depends on location."],
+["B","Folic acid — general recommendation","400 mcg daily if could become pregnant (US Public Health Service; supported by Institute of Medicine & USPSTF)"],
+["B","Folic acid after previous NTD pregnancy","4,000 mcg daily, start 1 month before pregnancy through first 3 months. Talk to doctor first. Not planning pregnancy → 400 mcg."],
+["C","Growth vs motor development vs milestone","Growth = change in body size\nMotor development = change over time in movement abilities, control, coordination, posture, functional mobility\nMilestone = observable functional skill (marker, not complete description)"],
+["C","Life span approach","No period understood alone; biological plasticity + cultural competence → gain/loss dynamic; e.g. walking at 12 mo & license at 18 = physical age-graded tasks"],
+["C","Best measure of developmental change","Age — universal marker of biologic, psychological, social progression"],
+["C","Infancy","First 2 years; establishes trust with caregivers, learns autonomy; senses cue movement, movement explores → baby-proof home"],
+["C","WHO windows (1st–99th percentile, months)","Sitting w/o support 3.8–9.2\nStanding w/ assistance 4.8–11.4\nHands-knees crawling 5.2–13.5\nWalking w/ assistance 5.9–13.7\nStanding alone 6.9–16.9\nWalking alone 8.2–17.6"],
+["C","4 influences on infant movement","Sensory (vision, touch, vestibular, proprioception)\nCognition & motivation (attention, intention, curiosity, goal)\nBody systems (strength, body proportions, postural control)\nSocial/environmental (caregiver, space, task, objects)"],
+["C","Cognition & motor links","Intellect affects motor development, control, learning. Motor affects cognition (Diamond 2000; Piek 2008; Pitcher 2011). Prefrontal cortex–cerebellum link. Motor 0–4 yrs predicts school cognition (Piek 2008)."],
+["C","Prematurity / LBW worst outcomes","Impaired motor and cognitive development (Hack & Fanaroff 2000)"],
+["C","Dynamical systems theory","Movement emerges from interaction of multiple systems: biomechanics, nervous system, environment, task. Posture/balance driven by task demands + gravity."],
+["C","Neuronal group selection","Andreatta 2006: motor skills from body dynamics + brain structure/function; how body moves changes brain; networks sculpted to efficient solutions"],
+["C","Directional concepts","Cephalic → caudal; proximal → distal (guiding thoughts, not laws, not diagnostic)"],
+["C","Cephalocaudal evidence","Head control (neck) before trunk; mirrors embryo spinal cord closure starting cervical then toward head & tail (Martin 1989). Head/neck control can be rate-limiting."],
+["C","Proximal → distal","Trunk = stable base for head & limbs. Early reaching only with external trunk support (infant seat)."],
+["C","General concepts","Dissociation (mass → specific; simple → complex) and reciprocal interweaving"],
+["C","Biomechanical sequence","Physiological flexion (newborn) → antigravity extension (lift head/upper trunk in prone) → antigravity flexion (flex limbs toward body against gravity)"],
+["D","How to read a milestone","Tells: functional skill, common reference, prompt to observe.\nNot: fixed deadline, diagnosis, whole quality.\nFollow-up: persistent concerns, loss of skills, atypical patterns."],
+["D","4 gross motor building blocks","Head & neck; trunk & pelvis; upper-limb support; whole-body movement"],
+["D","By 2 months","Moves both arms & legs; holds head up / begins lifting head in prone; no mature head control expected"],
+["D","Prone progression","~2 mo early head lift (neck extensors)\n~4 mo forearm support, head + upper chest\n~6 mo extended straight-arm support"],
+["D","Head control progression","2 mo head up on tummy\n4 mo steady when held\n5 mo flexes head from supine (pull-to-sit)"],
+["D","Rolling requirements & patterns","Head turning, weight shift, trunk & pelvic rotation. En-bloc (log) vs segmental. CDC: tummy-to-back by 6 mo."],
+["D","Sitting at 6 months","Leans on hands (propped); hands enlarge base of support; balance not independent"],
+["D","Hand regard","2 months — hands enter visual field; helped by ATNR"],
+["D","ATNR","Head turn → face-side arm extends. Begins in womb, disappears 5–7 months."],
+["D","First grasp","Reflexive palmar grasp — touch to palm, especially ulnar side"],
+["D","Observe like a PT (6 items)","Position, antigravity control, symmetry, variability, support required, change over time. Record age/corrected age, history, state, opportunity. Describe before interpreting."],
+["D","Milestone summary 2/4/6 mo","2: head up on tummy, moves all limbs\n4: head steady held, push up on forearms, rolling may begin\n6: straight-arm push-up, rolls tummy→back, leans on hands in sitting"],
+["E","6–12 month landscape","~6 mo control & exploration\n7–9 mo mobile trunk & hands\n10–12 mo vertical mobility"],
+["E","Segmental rolling","6–8 mo; separate upper & lower trunk rotation; prone→supine before supine→prone; head moves COM, gravity helps"],
+["E","Roll analysis phases","Initiation: head & shoulder\nTransition: trunk & pelvis\nCompletion: new support base"],
+["E","Independent sitting","Sits without hand support when placed; straight trunk; turns head & trunk; hands free; balance reactions"],
+["E","Dynamic sitting 7–8 mo","Less hand reliance, narrower BOS, reach across body with trunk rotation, lateral protective reactions emerge; ring/half-long/long sitting"],
+["E","Crawling vs creeping vs cruising (8–10 mo)","Crawling: belly, trunk near ground\nCreeping: hands & knees, reciprocal\nCruising: upright sideways at furniture"],
+["E","Reciprocal creeping","WHO mean 8.5 mo (SD 1.7); opposite arm + leg alternate; trunk stabilizes; common but not obligatory"],
+["E","Crawling removed from checklists","CDC & AAP, early 2022: little normative data, inconsistent definitions, variable onset, no evidence all children crawl"],
+["E","Pull to stand & early standing (10–11 mo)","Rapid transition; lean on support so hands free; legs abducted (tower struts); toes claw/flare = equilibrium reactions of feet"],
+["E","Cruising","10–11 mo; sideways with hand/trunk support; weight shift foot to foot; not = independent walking"],
+["E","Independent walking","WHO mean 12.1 mo (SD 1.8); traditional range 12–18 mo"],
+["E","Novice gait","Wide BOS; LE abducted & externally rotated; arms high guard + scapular adduction; pronounced lumbar lordosis"],
+["E","Baby walkers (AAP)","Advise against + call for ban; no benefit, may delay; speeds >3 ft/s; stairs = leading cause of severe head injury"],
+["E","Reach 6–9 mo","Purposeful ~6 mo; early reach proximal-dominated; transfer 5–6 mo; mid-pronated → supinated; reach ≠ grasp"],
+["E","Grasp progression","~6 voluntary palmar\n~7 radial-palmar (thumb adducts)\n~9 radial-digital (opposition)\n9–12 inferior pincer (thumb vs side of index)\n~12 superior pincer (tip-to-tip) / 3-jaw chuck"],
+["E","Three-jaw chuck","~12 mo; thumb + index + middle; wrist extended; blocks & containers"],
+["E","Voluntary release","7–9 mo; needs wrist/finger/thumb extension; external support (caregiver, highchair tray) helps"],
+["E","Posture + hand link","Hands supporting trunk = less bimanual play; one hand supports while other reaches; trunk rotation widens workspace"]
+];
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEYS=Object.keys(SECTIONS),SHORT={A:"Embryology",B:"NTDs",C:"Foundations",D:"0–6 mo",E:"6–12 mo"};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const QS=Q.map((q,i)=>({id:'q'+i,s:q[0],t:q[1],q:q[2],o:q[1]==='mc'?q[3]:null,a:q[1]==='mc'?q[4]:q[3],e:q[1]==='mc'?q[5]:q[4]}));
+let best=store.get('nqb-best',{}),known=store.get('nqb-known',{});
+let sec='all',mode='quiz',deck=[],pos=0,score=0,answered=false,missed=[],fdeck=[],fpos=0;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function mastery(k){const ids=QS.filter(q=>q.s===k);return ids.filter(q=>best[q.id]).length/ids.length}
+function drawTube(){const s=$('#tube'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const n=5,gap=6,cw=(W-gap*(n-1))/n,cy=H*0.42,r=Math.min(cw/2,H*0.26);
+ let h='<defs><clipPath id="cp"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
+ KEYS.forEach((k,i)=>{const x=i*(cw+gap),rx=i===4?r*0.55:r*(1-i*0.08),ry=i===4?r*0.85:r,m=mastery(k),cx=x+cw/2;
+  const id='c'+i;
+  h+='<clipPath id="'+id+'"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+Math.min(cw/2,rx*1.1)+'" ry="'+ry+'"/></clipPath>';
+  h+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+Math.min(cw/2,rx*1.1)+'" ry="'+ry+'" fill="#ffffff18" stroke="#ffffff66" stroke-width="2"/>';
+  h+='<rect clip-path="url(#'+id+')" x="'+x+'" y="'+(cy+ry-2*ry*m)+'" width="'+cw+'" height="'+(2*ry*m)+'" fill="#e2647a"/>';
+  h+='<ellipse cx="'+(cx-ry*0.25)+'" cy="'+(cy-ry*0.45)+'" rx="'+ry*0.22+'" ry="'+ry*0.12+'" fill="#ffffff40"/>';
+  h+='<text x="'+cx+'" y="'+(cy+ry+22)+'" fill="#fff" font-size="'+(W<420?11:13)+'" font-weight="600" text-anchor="middle">'+SHORT[k]+'</text>';
+  h+='<text x="'+cx+'" y="'+(cy+ry+40)+'" fill="#c9d6ee" font-size="12" text-anchor="middle">'+Math.round(m*100)+'%</text>';});
+ s.innerHTML=h}
+const ro=new ResizeObserver(drawTube);ro.observe($('#tube'));
+function chips(){const c=mode==='quiz'?k=>QS.filter(q=>k==='all'||q.s===k).length:k=>FC.filter(f=>k==='all'||f[0]===k).length;
+ $('#chips').innerHTML=['all',...KEYS].map(k=>'<button data-k="'+k+'" aria-pressed="'+(sec===k)+'">'+(k==='all'?'All sections':SECTIONS[k])+' · '+c(k)+'</button>').join('')}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.k;chips();mode==='quiz'?startQuiz():startFlash()});
+function startQuiz(list){deck=list||shuffle(QS.filter(q=>sec==='all'||q.s===sec)).map(q=>q.t==='mc'?{...q,ord:shuffle([...q.o.keys()])}:q);pos=0;score=0;missed=[];renderQ()}
+function renderQ(){if(pos>=deck.length)return summary();const q=deck[pos];answered=false;
+ let body='';
+ if(q.t==='mc')body='<div class="opts">'+q.ord.map((oi,j)=>'<button data-i="'+oi+'"><b>'+'ABCD'[j]+'</b><span>'+esc(q.o[oi])+'</span></button>').join('')+'</div>';
+ else if(q.t==='tf')body='<div class="opts"><button data-i="1"><b>T</b><span>True</span></button><button data-i="0"><b>F</b><span>False</span></button></div>';
+ else body='<form id="inf"><input type="text" id="inp" autocomplete="off" placeholder="Type your answer"><button class="pri" type="submit">Check answer</button></form>';
+ $('#quiz').innerHTML='<div class="bar"><span>Question '+(pos+1)+' of '+deck.length+'</span><span>Score '+score+' / '+pos+'</span></div><div class="prog"><i style="width:'+(pos/deck.length*100)+'%"></i></div>'+
+ '<div class="card"><div class="tag">'+esc(SECTIONS[q.s])+' · '+({mc:'Multiple choice',tf:'True or false',in:'Type the answer'})[q.t]+'</div><p class="qt">'+esc(q.q)+'</p>'+body+'<div class="fb" id="fb"></div>'+
+ '<div class="nav"><button id="quit">End quiz</button><button class="pri hide" id="next">'+(pos+1<deck.length?'Next question →':'See results')+'</button></div></div>';
+ if(q.t==='in')$('#inp').focus()}
+function mark(ok,correctText){const q=deck[pos];answered=true;if(ok){score++;best[q.id]=1}else{missed.push(q);delete best[q.id]}store.set('nqb-best',best);drawTube();
+ const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');fb.innerHTML='<strong>'+(ok?'✓ Correct':'✗ Wrong')+'</strong>'+(ok?'':'Correct answer: <b>'+esc(correctText)+'</b><br>')+esc(q.e);$('#next').classList.remove('hide');$('#next').focus()}
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='next'){pos++;renderQ();return}
+ if(b.id==='quit'){deck=deck.slice(0,pos+(answered?1:0));pos=deck.length;summary();return}
+ if(b.id==='again'){startQuiz();return}
+ if(b.id==='retry'){startQuiz(shuffle(missed));return}
+ if(b.dataset.i===undefined||answered)return;const q=deck[pos],i=+b.dataset.i;
+ const corr=q.t==='mc'?q.a:(q.a?1:0),ok=i===corr;
+ document.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.i===corr)x.classList.add('ok')});if(!ok)b.classList.add('no');
+ mark(ok,q.t==='mc'?q.o[q.a]:(q.a?'True':'False'))});
+$('#quiz').addEventListener('submit',e=>{e.preventDefault();if(answered)return;const q=deck[pos],v=norm($('#inp').value);if(!v)return;
+ $('#inp').disabled=true;mark(q.a.some(a=>norm(a)===v),q.a[0])});
+document.addEventListener('keydown',e=>{if(mode==='quiz'){if(e.target.tagName==='INPUT')return;const q=deck[pos];if(!q)return;
+  if(!answered){const k=e.key.toUpperCase(),idx=q.t==='mc'?'ABCD1234'.indexOf(k)%4:(k==='T'?0:k==='F'?1:-1);if(idx>=0&&!(q.t==='mc'&&'ABCD1234'.indexOf(k)<0)){const bs=document.querySelectorAll('.opts button');bs[idx]&&bs[idx].click()}}
+  else if(e.key==='Enter'&&document.activeElement.id!=='next'){$('#next').click()}}
+ else{if(e.key==='ArrowRight')fnav(1);else if(e.key==='ArrowLeft')fnav(-1);else if(e.key===' '){e.preventDefault();$('.flip')&&$('.flip').classList.toggle('on')}}});
+function summary(){const n=deck.length,pct=n?Math.round(score/n*100):0;
+ const rows=KEYS.map(k=>{const m=mastery(k);return '<div class="row"><span>'+SECTIONS[k]+'</span><span class="m"><i style="width:'+m*100+'%"></i></span><span>'+Math.round(m*100)+'%</span></div>'}).join('');
+ $('#quiz').innerHTML='<div class="card sum"><div class="big">'+score+' / '+n+'</div><p>'+pct+'% correct this round'+(n?(pct>=85?' — excellent.':pct>=60?' — good, review the misses.':' — keep practising.'):'')+'</p>'+
+ '<div class="rows"><b>Overall mastery (questions you have answered correctly at least once)</b>'+rows+'</div>'+
+ (missed.length?'<details style="text-align:left;margin-bottom:16px"><summary style="cursor:pointer;font-weight:600">Review the '+missed.length+' you missed</summary>'+missed.map(q=>'<p><b>'+esc(q.q)+'</b><br>'+esc(q.e)+'</p>').join('')+'</details>':'')+
+ '<div class="nav" style="justify-content:center">'+(missed.length?'<button class="pri" id="retry">Retry missed ('+missed.length+')</button>':'')+'<button id="again">New round</button></div></div>'}
+function startFlash(){fdeck=FC.filter(f=>sec==='all'||f[0]===sec);fpos=0;renderF()}
+function renderF(){const f=fdeck[fpos],id=f[0]+'|'+f[1],kn=known[id],kc=fdeck.filter(x=>known[x[0]+'|'+x[1]]).length;
+ $('#flash').innerHTML='<div class="bar"><span>Card '+(fpos+1)+' of '+fdeck.length+'</span><span class="known">'+kc+' marked known</span></div><div class="prog"><i style="width:'+((fpos+1)/fdeck.length*100)+'%"></i></div>'+
+ '<div class="flip" id="fc" tabindex="0" role="button" aria-label="Flip card"><div class="fi"><div class="face"><div class="tag">'+esc(SECTIONS[f[0]])+'</div><h2>'+esc(f[1])+'</h2><div class="hint">Tap or press space to flip</div></div><div class="face back"><div class="tag">Answer</div><p>'+esc(f[2])+'</p></div></div></div>'+
+ '<div class="nav"><button id="fp">← Previous</button><button id="fk" class="'+(kn?'pri':'')+'">'+(kn?'✓ Known':'Mark as known')+'</button><button id="fs">Shuffle</button><button id="fu">Only unknown</button><button id="fn" class="pri">Next →</button></div>'}
+function fnav(d){fpos=(fpos+d+fdeck.length)%fdeck.length;renderF()}
+$('#flash').addEventListener('click',e=>{const b=e.target.closest('button,.flip');if(!b)return;
+ if(b.id==='fc'){b.classList.toggle('on');return}
+ if(b.id==='fp')fnav(-1);if(b.id==='fn')fnav(1);
+ if(b.id==='fs'){fdeck=shuffle(fdeck);fpos=0;renderF()}
+ if(b.id==='fu'){const u=fdeck.filter(x=>!known[x[0]+'|'+x[1]]);if(u.length){fdeck=u;fpos=0;renderF()}}
+ if(b.id==='fk'){const f=fdeck[fpos],id=f[0]+'|'+f[1];known[id]?delete known[id]:known[id]=1;store.set('nqb-known',known);renderF()}});
+function setMode(m){mode=m;$('#tQ').setAttribute('aria-pressed',m==='quiz');$('#tF').setAttribute('aria-pressed',m==='flash');$('#quiz').classList.toggle('hide',m!=='quiz');$('#flash').classList.toggle('hide',m!=='flash');chips();m==='quiz'?startQuiz():startFlash()}
+$('#tQ').onclick=()=>setMode('quiz');$('#tF').onclick=()=>setMode('flash');
+setMode('quiz');
+}
+</script></body></html>
