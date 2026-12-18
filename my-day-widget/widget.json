@@ -1,13 +1,13 @@
 {
- "skill": "ac03dee0.53a082e3",
+ "skill": "ac03dee0.5d607c2a",
  "harness": "1.1",
  "name": "My Day",
- "prompt": "An iPhone widget with three sections: the tasks I have to do, my important emails from Gmail, and the dates I set for future commitments.",
+ "prompt": "An iPhone widget with three sections: the tasks I have to do, my emails from Gmail, and the dates I set for future commitments. Only my work and business email: no ad emails, no commercials, no code verification emails.",
  "look": {
   "level": 3,
   "style": "Tear-off date",
   "idea": "What to do, what mail matters, what's next",
-  "hero": "Counts of tasks, important mails and dates as three tabs; tear-off calendar leaves lead the dates",
+  "hero": "Counts of tasks, work mails and dates as three tabs; tear-off calendar leaves lead the dates",
   "archetype": "color-coded list",
   "palette": "near-black ground, white ink, yellow accent on calendar leaves and ticks",
   "type": "rounded, titles 17, rows 13 to 15"

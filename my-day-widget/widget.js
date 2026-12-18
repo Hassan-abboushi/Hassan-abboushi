@@ -1,4 +1,4 @@
-// My Day: tasks to tick, important Gmail, and dated commitments.
+// My Day: tasks to tick, work mail from Gmail, and dated commitments.
 // Edit these two lists to change what the widget shows. Dates are "YYYY-MM-DD".
 const TASKS = [
   { id: "t1", name: "Plan next week" },
@@ -14,7 +14,8 @@ const COMMITMENTS = [
   { name: "Project deadline", date: "2027-01-15" },
   { name: "Car service", date: "2027-02-03" },
 ];
-const QUERY = "in:inbox is:important newer_than:14d", MAX = 12, EVERY = 15, LATE = (EVERY - 1) * 60000;
+// Work and business mail only: no promotions, social or forum mail, no automatic senders, no codes, receipts or offers.
+const QUERY = "in:inbox newer_than:14d -category:(promotions OR social OR forums) -from:(noreply OR no-reply OR donotreply OR do-not-reply OR newsletter OR marketing) -subject:(code OR verification OR verify OR OTP OR \"sign-in\" OR \"sign in\" OR password OR receipt OR sale OR discount OR offer OR deal OR newsletter)", MAX = 12, EVERY = 15, LATE = (EVERY - 1) * 60000;
 
 const DAY = 86400000;
 const dayAt = (year, month, day) => Date.UTC(year, month - 1, day) / DAY;
@@ -65,7 +66,7 @@ const tasksLeft = s => TASKS.filter(x => !(s.done || {})[x.id]).length;
 const mailCount = s => s.mails.length + (s.more ? "+" : "");
 const title = (ctx, v, short) => { const s = ctx.state, left = tasksLeft(s), k = upcoming(ctx).length;
   if (v === "tasks") return left === 0 ? "All done" : count(left, "task") + (short ? "" : " left");
-  if (v === "mail") return s.mails.length ? mailCount(s) + (short ? (s.mails.length === 1 && !s.more ? " mail" : " mails") : " important") : "Important mail";
+  if (v === "mail") return s.mails.length ? mailCount(s) + (short ? (s.mails.length === 1 && !s.more ? " mail" : " mails") : " work mails") : "Work mail";
   return k ? count(k, "date") + (short ? "" : " ahead") : "Dates"; };
 
 // The motif: a tear-off calendar leaf, the month on a yellow band over the day.
@@ -94,7 +95,7 @@ const refresh = Button({ action: "refresh" }, Icon("arrow-clockwise", { label: "
 // One section's body: its rows, or a calm state in their place.
 const empty = (ctx, v) => { const s = ctx.state, failed = !!ctx.loadError && ctx.now - s.at > LATE;
   if (v === "tasks" && tasksLeft(s) === 0) return ["check-circle", "All done", "reset"];
-  if (v === "mail" && !s.mails.length) return failed ? ["cloud-slash", "No mail now"] : !s.at ? ["envelope", "Opening mail"] : ["envelope-open", "No important mail"];
+  if (v === "mail" && !s.mails.length) return failed ? ["cloud-slash", "No mail now"] : !s.at ? ["envelope", "Opening mail"] : ["envelope-open", "No work mail"];
   if (v === "dates" && !upcoming(ctx).length) return ["calendar", "Nothing planned"];
   return null; };
 const blank = (ctx, v, [icon, big, act], head) => { const f = ctx.family, small = f === "small";
@@ -177,7 +178,7 @@ widget = {
       return HStack({ ...base, spacing: 32, align: "top" }, VStack({ spacing: 12, maxWidth: "infinity", maxHeight: "infinity", frameAlign: "top" }, datesBlock(ctx, 4, true), tasksBlock(ctx)), VStack({ ...FULL }, mailBlock(ctx, 5))); }
     const e = f === "large" && v === "tasks" ? null : empty(ctx, v), lead = v === "tasks" ? 28 : 0;
     if (f === "large") { const rh = Math.floor((H - 40 - 60 - 12 - 32) / 4);
-      const tiles = HStack({ spacing: 8, ...LEFT }, tile(ctx, "tasks", "list-checks", tasksLeft(s), "To do", v === "tasks"), tile(ctx, "mail", "envelope", mailCount(s), "Important", v === "mail"), tile(ctx, "dates", "calendar", upcoming(ctx).length, "Dates", v === "dates"));
+      const tiles = HStack({ spacing: 8, ...LEFT }, tile(ctx, "tasks", "list-checks", tasksLeft(s), "To do", v === "tasks"), tile(ctx, "mail", "envelope", mailCount(s), "Work mail", v === "mail"), tile(ctx, "dates", "calendar", upcoming(ctx).length, "Dates", v === "dates"));
       const corner = v === "mail" ? refresh : v === "tasks" ? quiet("Reset", "reset", {}, { font: 13, hidden: !TASKS.some(x => (s.done || {})[x.id]) }) : null;
       return VStack({ ...base, spacing: 12 }, tiles, e ? blank(ctx, v, e) : ZStack({ align: "topTrailing" },
         List({ id: v, spacing: 0 }, Header({ height: 32, padding: { leading: lead, trailing: corner ? (v === "mail" ? 40 : 84) : 0 } }, t(title(ctx, v, true), 17, "semibold", { minScale: 0.8, ...LEFT })), rowsOf(ctx, v, rh, 15)), corner)); }
