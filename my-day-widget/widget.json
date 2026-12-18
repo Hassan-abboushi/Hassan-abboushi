@@ -1,8 +1,8 @@
 {
- "skill": "ac03dee0.5d607c2a",
+ "skill": "ac03dee0.4980d0ad",
  "harness": "1.1",
  "name": "My Day",
- "prompt": "An iPhone widget with three sections: the tasks I have to do, my emails from Gmail, and the dates I set for future commitments. Only my work and business email: no ad emails, no commercials, no code verification emails.",
+ "prompt": "An iPhone widget with three sections: the tasks I have to do, my emails from Gmail, and the dates I set for future commitments. Only my work and business email: no ad emails, no commercials, no code verification emails. A button to clear the current mails and one to clear the current tasks, so each section becomes empty. No dates for now: I'll add them later.",
  "look": {
   "level": 3,
   "style": "Tear-off date",
