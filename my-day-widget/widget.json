@@ -1,8 +1,8 @@
 {
- "skill": "ac03dee0.4980d0ad",
+ "skill": "ac03dee0.40f7f5a1",
  "harness": "1.1",
  "name": "My Day",
- "prompt": "An iPhone widget with three sections: the tasks I have to do, my emails from Gmail, and the dates I set for future commitments. Only my work and business email: no ad emails, no commercials, no code verification emails. A button to clear the current mails and one to clear the current tasks, so each section becomes empty. No dates for now: I'll add them later.",
+ "prompt": "An iPhone widget with three sections: the tasks I have to do, my emails from Gmail, and the dates I set for future commitments. Only my work and business email: no ad emails, no commercials, no code verification emails. A button to clear the current mails and one to clear the current tasks, so each section becomes empty. No dates for now: I'll add them later. Tapping an email does nothing: the widget only shows the emails.",
  "look": {
   "level": 3,
   "style": "Tear-off date",
@@ -12,9 +12,7 @@
   "palette": "near-black ground, white ink, yellow accent on calendar leaves and ticks",
   "type": "rounded, titles 17, rows 13 to 15"
  },
- "hosts": [
-  "mail.google.com"
- ],
+ "hosts": [],
  "location": false,
  "settings": [],
  "connector": {

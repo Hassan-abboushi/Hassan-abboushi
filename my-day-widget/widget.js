@@ -48,8 +48,7 @@ const mailsOf = (r, hidden) => {
   if (!d || !Array.isArray(d.threads)) throw new Error("search_threads gave another shape");
   const all = d.threads.filter(x => x && x.id && !hidden.includes(String(x.id))), list = all.slice(0, MAX).map(x => {
     const m = (Array.isArray(x.messages) && x.messages[0]) || {}, who = Array.isArray(m.addressDisplayNames) && m.addressDisplayNames[0];
-    const url = str(x.viewUrl).startsWith("https://mail.google.com/") ? x.viewUrl : null;
-    return { id: String(x.id), from: str(who && who.displayName) || str(m.sender).replace(/@.*/, "") || "Unknown sender", subject: str(m.subject) || "(no subject)", date: str(m.date), unread: Array.isArray(m.labelIds) && m.labelIds.includes("UNREAD"), url };
+    return { id: String(x.id), from: str(who && who.displayName) || str(m.sender).replace(/@.*/, "") || "Unknown sender", subject: str(m.subject) || "(no subject)", date: str(m.date), unread: Array.isArray(m.labelIds) && m.labelIds.includes("UNREAD") };
   });
   return { list, more: list.length >= MAX && (all.length > MAX || !!d.nextPageToken) };
 };
@@ -79,7 +78,7 @@ const mailRow = (ctx, m, rh, sz) => { const d = dayOf(m.date, ctx.timeZone);
     VStack({ align: "leading", spacing: sz > 13 ? 6 : 4, ...LEFT },
       HStack({ spacing: 6, ...LEFT }, t(m.from, sz, "semibold", { privacy: true, ...LEFT }), isNaN(d) ? null : t(sayDay(d, ctx.locale, { month: "short", day: "numeric" }), sz, "regular", { color: muted, fixedSize: true })),
       second(m.subject, sz, { privacy: true, lineLimit: rh >= 66 ? 2 : 1, textAlign: "leading", ...LEFT })));
-  return m.url ? Link(m.url, body) : body; };
+  return body; };
 const dateRow = (ctx, c, rh, sz) => HStack({ spacing: 12, height: rh, ...LEFT }, leaf(ctx, c.day, 40, 44),
   VStack({ align: "leading", spacing: 4, ...LEFT }, t(c.name, sz, "semibold", LEFT), second(sayDay(c.day, ctx.locale) + " · " + sayIn(c.n), sz, LEFT)));
 
@@ -119,7 +118,7 @@ const smallRow = (ctx, v, item, rh) => { const s = ctx.state;
     return VStack({ align: "leading", spacing: 0, height: rh, ...LEFT }, t(item.name, 13, "semibold", { color: on ? muted : ink, lineLimit: 2, textAlign: "leading", ...LEFT }), Spacer({ minLength: 0 }),
       HStack({ ...LEFT, height: 40 }, Toggle({ isOn: on, action: "tick", args: { id: item.id }, style: "check", tint: accent, height: 32 }, t("Done", 13, "semibold")), Spacer({ minLength: 4 }), nav(ctx, v))); }
   if (v === "mail") { const body = VStack({ align: "leading", spacing: 4, ...LEFT }, t(item.from, 13, "semibold", { privacy: true, ...LEFT }), second(item.subject, 13, { privacy: true, lineLimit: 2, textAlign: "leading", ...LEFT }));
-    return VStack({ align: "leading", spacing: 0, height: rh, ...LEFT }, item.url ? Link(item.url, body) : body, Spacer({ minLength: 0 }), HStack({ ...LEFT, height: 40 }, Spacer(), nav(ctx, v))); }
+    return VStack({ align: "leading", spacing: 0, height: rh, ...LEFT }, body, Spacer({ minLength: 0 }), HStack({ ...LEFT, height: 40 }, Spacer(), nav(ctx, v))); }
   return VStack({ align: "leading", spacing: 0, height: rh, ...LEFT }, t(item.name, 13, "semibold", { lineLimit: 2, textAlign: "leading", ...LEFT }), Spacer({ minLength: 0 }),
     HStack({ ...LEFT, height: 40 }, second(sayIn(item.n), 13, LEFT), nav(ctx, v))); };
 
